@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-12T01:38:29.802Z",
-  "count": 1497,
+  "updatedAt": "2026-12-12T19:46:05.082Z",
+  "count": 1503,
   "targets": [
     {
       "mid": "2086351451",
@@ -26,10 +26,64 @@
     "358477444:season:7130625": 2,
     "358477444:season:6805043": 2,
     "358477444:season:2812669": 2,
-    "358477444:space": 1,
+    "358477444:space": 2,
     "2086351451:space": 2
   },
   "videos": [
+    {
+      "bvid": "BV1GXyKzTEDM",
+      "aid": 117774730921281,
+      "title": "【王语晨&王珺】来自某总的dy……",
+      "created": 1797099853,
+      "duration": 10,
+      "play": 54,
+      "mid": "358477444"
+    },
+    {
+      "bvid": "BV1sWyPzEEVs",
+      "aid": 117774277937457,
+      "title": "【王语晨】20261212 直播回放",
+      "created": 1797093449,
+      "duration": 6096,
+      "play": 21,
+      "mid": "358477444"
+    },
+    {
+      "bvid": "BV1ULyPz9E5m",
+      "aid": 117772482840989,
+      "title": "【王语晨】20261212 GNZ48 Team NIII《拾忆：TEAM NIII》公演cut",
+      "created": 1797065692,
+      "duration": 1618,
+      "play": 162,
+      "mid": "358477444"
+    },
+    {
+      "bvid": "BV1PDCdzZE4Q",
+      "aid": 117768691123821,
+      "title": "【王语晨】20261212 直播回放",
+      "created": 1797007827,
+      "duration": 1281,
+      "play": 95,
+      "mid": "358477444"
+    },
+    {
+      "bvid": "BV1QWC4zXEAN",
+      "aid": 117767835484472,
+      "title": "【王语晨】20261211 GNZ48 Team Z《Zenith ·穹顶之上》公演cut",
+      "created": 1796994697,
+      "duration": 1481,
+      "play": 204,
+      "mid": "358477444"
+    },
+    {
+      "bvid": "BV17YCtziEbu",
+      "aid": 117767013402182,
+      "title": "【王语晨】诶我忘记什么了？我忘记我忘记什么了😭",
+      "created": 1796982135,
+      "duration": 171,
+      "play": 439,
+      "mid": "358477444"
+    },
     {
       "bvid": "BV1k8CnzsExz",
       "aid": 117763322416127,

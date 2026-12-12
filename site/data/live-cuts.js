@@ -1,9 +1,9 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-12-12T01:36:15.039Z",
-  "count": 885,
-  "matched": 602,
-  "replays": 287,
-  "clips": 598,
+  "updatedAt": "2026-12-12T19:45:48.585Z",
+  "count": 892,
+  "matched": 608,
+  "replays": 288,
+  "clips": 604,
   "targets": [
     {
       "mid": "1805448354",
@@ -30,6 +30,64 @@ window.LIVE_CUTS = {
   },
   "cuts": [
     {
+      "bvid": "BV1GXyKzTEDM",
+      "title": "【王语晨&王珺】来自某总的dy……",
+      "created": 1797099853,
+      "date": "2026-12-13",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i1.hdslb.com/bfs/archive/d214d088761babcbf46d90d7f159c5f22c94f713.jpg",
+      "url": "https://www.bilibili.com/video/BV1GXyKzTEDM",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨官方视频cut",
+      "liveId": "1338633101279825920",
+      "liveDate": "2026-12-12"
+    },
+    {
+      "bvid": "BV1sWyPzEEVs",
+      "title": "【王语晨】20261212 直播回放",
+      "created": 1797093449,
+      "date": "2026-12-13",
+      "titleDate": "2026-12-12",
+      "kind": "replay",
+      "cover": "http://i2.hdslb.com/bfs/archive/a3d6fced65c1556c3164c3f26231cb5c76df54dd.jpg",
+      "url": "https://www.bilibili.com/video/BV1sWyPzEEVs",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨直播回放",
+      "liveId": "1338633101279825920",
+      "liveDate": "2026-12-12"
+    },
+    {
+      "bvid": "BV1ULyPz9E5m",
+      "title": "【王语晨】20261212 GNZ48 Team NIII《拾忆：TEAM NIII》公演cut",
+      "created": 1797065692,
+      "date": "2026-12-12",
+      "titleDate": "2026-12-12",
+      "kind": "cut",
+      "cover": "http://i2.hdslb.com/bfs/archive/995b2341ec555d9cc97f6f0905d45107cb45c811.jpg",
+      "url": "https://www.bilibili.com/video/BV1ULyPz9E5m",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨公演cut"
+    },
+    {
+      "bvid": "BV1ZVyczbEXF",
+      "title": "【王语晨】跟我熟就可以压力我吗？你们去压力所有人",
+      "created": 1797059145,
+      "date": "2026-12-12",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i1.hdslb.com/bfs/archive/6f545eacd09b9a7a77706ad8492356376689b1d4.jpg",
+      "url": "https://www.bilibili.com/video/BV1ZVyczbEXF",
+      "up": "忘记自己是猪",
+      "mid": "1805448354",
+      "collection": "",
+      "liveId": "1338297751336456192",
+      "liveDate": "2026-12-11"
+    },
+    {
       "bvid": "BV1PDCdzZE4Q",
       "title": "【王语晨】20261212 直播回放",
       "created": 1797007827,
@@ -41,8 +99,8 @@ window.LIVE_CUTS = {
       "up": "Chzhnh",
       "mid": "358477444",
       "collection": "合集·王语晨直播回放",
-      "liveId": "1338297751336456192",
-      "liveDate": "2026-12-11"
+      "liveId": "1338633101279825920",
+      "liveDate": "2026-12-12"
     },
     {
       "bvid": "BV1QWC4zXEAN",
@@ -56,6 +114,21 @@ window.LIVE_CUTS = {
       "up": "Chzhnh",
       "mid": "358477444",
       "collection": "合集·王语晨公演cut"
+    },
+    {
+      "bvid": "BV1MXCtzXES5",
+      "title": "【王语晨】这词儿很烫嘴吗老师你嗦话呀",
+      "created": 1796982882,
+      "date": "2026-12-11",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i0.hdslb.com/bfs/archive/a93ff41ec70591e28c508f449e27d546b68eefa6.jpg",
+      "url": "https://www.bilibili.com/video/BV1MXCtzXES5",
+      "up": "忘记自己是猪",
+      "mid": "1805448354",
+      "collection": "",
+      "liveId": "1337938847314284544",
+      "liveDate": "2026-12-11"
     },
     {
       "bvid": "BV17YCtziEbu",
@@ -200,6 +273,21 @@ window.LIVE_CUTS = {
       "collection": "合集·《在人间凑数的日子》王语晨2025年度MVP定制公演"
     },
     {
+      "bvid": "BV113CGzvEVb",
+      "title": "我有你没有游戏揭秘王语晨的“校霸”日常",
+      "created": 1796580085,
+      "date": "2026-12-07",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i0.hdslb.com/bfs/archive/ab127199c770c5a3ad8c6f5a7eb443958cda06a4.jpg",
+      "url": "https://www.bilibili.com/video/BV113CGzvEVb",
+      "up": "忘记自己是猪",
+      "mid": "1805448354",
+      "collection": "",
+      "liveId": "1336460250619645952",
+      "liveDate": "2026-12-06"
+    },
+    {
       "bvid": "BV1t1CGzVEaF",
       "title": "【王语晨】20261206 直播回放",
       "created": 1796577646,
@@ -226,6 +314,21 @@ window.LIVE_CUTS = {
       "up": "Chzhnh",
       "mid": "358477444",
       "collection": "合集·王语晨直播cut",
+      "liveId": "1336121443806416896",
+      "liveDate": "2026-12-05"
+    },
+    {
+      "bvid": "BV1YnCPz4E8n",
+      "title": "【王语晨】穿的像富婆出门桃花运旺盛",
+      "created": 1796493790,
+      "date": "2026-12-06",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i0.hdslb.com/bfs/archive/4eb8d5dd98f1daa65e31d348a8cf21a64ed4df32.jpg",
+      "url": "https://www.bilibili.com/video/BV1YnCPz4E8n",
+      "up": "忘记自己是猪",
+      "mid": "1805448354",
+      "collection": "",
       "liveId": "1336121443806416896",
       "liveDate": "2026-12-05"
     },
