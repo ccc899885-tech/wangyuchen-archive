@@ -1,9 +1,9 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-12-12T19:45:48.585Z",
-  "count": 892,
-  "matched": 608,
+  "updatedAt": "2026-12-14T03:50:20.055Z",
+  "count": 893,
+  "matched": 609,
   "replays": 288,
-  "clips": 604,
+  "clips": 605,
   "targets": [
     {
       "mid": "1805448354",
@@ -29,6 +29,21 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV1aBCyzTE3q",
+      "title": "我其实是个很焦虑的人会焦虑很多东西，这几年也有在努力让自己变得更好【王语晨】",
+      "created": 1797148797,
+      "date": "2026-12-13",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i1.hdslb.com/bfs/archive/4dba518b4b53bdbdd6bb6da2d4115d3aefd6111c.jpg",
+      "url": "https://www.bilibili.com/video/BV1aBCyzTE3q",
+      "up": "忘记自己是猪",
+      "mid": "1805448354",
+      "collection": "",
+      "liveId": "1338633101279825920",
+      "liveDate": "2026-12-12"
+    },
     {
       "bvid": "BV1GXyKzTEDM",
       "title": "【王语晨&王珺】来自某总的dy……",
