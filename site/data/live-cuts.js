@@ -1,9 +1,9 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-12-14T03:50:20.055Z",
-  "count": 893,
-  "matched": 609,
+  "updatedAt": "2026-12-14T21:01:11.518Z",
+  "count": 894,
+  "matched": 610,
   "replays": 288,
-  "clips": 605,
+  "clips": 606,
   "targets": [
     {
       "mid": "1805448354",
@@ -29,6 +29,21 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV1RUCRzgEP1",
+      "title": "【王语晨】不是威胁我不让我上外务吗？怎么又把我安排上去了？",
+      "created": 1797244584,
+      "date": "2026-12-14",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i1.hdslb.com/bfs/archive/e2935f7fddeb9dbacea786e560f2ed8c02a50e14.jpg",
+      "url": "https://www.bilibili.com/video/BV1RUCRzgEP1",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨直播cut",
+      "liveId": "1338633101279825920",
+      "liveDate": "2026-12-12"
+    },
     {
       "bvid": "BV1aBCyzTE3q",
       "title": "我其实是个很焦虑的人会焦虑很多东西，这几年也有在努力让自己变得更好【王语晨】",
