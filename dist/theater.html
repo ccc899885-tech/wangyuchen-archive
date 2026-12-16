@@ -1156,9 +1156,11 @@ function sceneMC(){
   }, 15000);
 }
 function sceneIntermission(){
-  theatre.className = "curtain-half house-up";
-  seaEnergy = .18; seaAcc = "#8fe3ef";
-  setStageMedia(null, {img:FO_BASE+"fo-6-1080.jpg"});
+  /* 2026-12-16 站长：中场休息要黑屏（暗场） */
+  theatre.className = "blackout";
+  beginTransition();
+  seaEnergy = .16; seaAcc = "#8fe3ef";
+  setStageMedia(null, {});
   titleCard("幕 间", "中场休息", "上半场结束 · 灯亮了", 1900);
   subtitle("中场休息。大家站起来活动，你也伸了个懒腰。", {who:"幕 间"});
   later(function(){
@@ -1240,17 +1242,28 @@ function sceneCurtainCall(){
   later(function(){
     showChoices([
       {t:"<b>再喊一次她的名字</b>，然后好好告别", fn:function(){
+        state.choices.curtaincall = "再喊一次她的名字";
         addHeat(150); seaFlash = 1.5; burst(70); applause(true);
         subtitle("喊声和掌声一起涌向舞台，灯海亮到最满。", {prompt:true});
         later(nextScene, 3600);
       }},
       {t:"<b>安静目送</b>，把掌声留到最后", fn:function(){
+        state.choices.curtaincall = "安静目送";
         addHeat(80); applause(false);
         subtitle("幕布合上的那一秒，你还在鼓掌。", {prompt:true});
         later(nextScene, 3600);
       }}
     ]);
   }, 7200);
+  /* 2026-12-16：谢幕不点选择也自动继续 */
+  later(function(){
+    if (SCENES[state.sceneIdx].kind === "curtaincall" && !state.choices.curtaincall){
+      state.choices.curtaincall = "安静目送";
+      addHeat(80); applause(false);
+      subtitle("幕布合上的那一秒，你还在鼓掌。", {prompt:true});
+      later(nextScene, 3600);
+    }
+  }, 16000);
 }
 function sceneExit(){
   theatre.className = "curtain-half house-up";
@@ -1284,7 +1297,7 @@ function showChoices(opts){
 }
 
 /* ================= 找 C 位（定格） ================= */
-var findState = null;
+var findState = null, findAutoTimer = null;
 function startFind(s){
   if (!currentSong || currentSong.n !== s.n) return;
   var layer = $("#freezeLayer");
@@ -1297,8 +1310,22 @@ function startFind(s){
   if (activeVideo) activeVideo.pause();
   findState = {song:s, misses:0, done:false};
   subtitle("画面定格——她在哪？点中她。", {prompt:true, sticky:true});
+  /* 2026-12-16：不点也自动揭晓并恢复播放，别影响后面 */
+  clearTimeout(findAutoTimer);
+  findAutoTimer = setTimeout(function(){
+    if (!findState || findState.done) return;
+    findState.done = true;
+    subtitle("——她在那儿，正笑着。", {prompt:true});
+    setTimeout(function(){
+      hideFreeze();
+      if (activeVideo && !state.paused && !state.overlayOpen){
+        var pp = activeVideo.play(); if (pp && pp.catch) pp.catch(function(){});
+      }
+    }, 1400);
+  }, 9000);
 }
 function hideFreeze(){
+  clearTimeout(findAutoTimer);
   var layer = $("#freezeLayer");
   layer.classList.remove("on");
   layer.innerHTML = "";
