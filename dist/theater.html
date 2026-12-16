@@ -807,7 +807,7 @@ requestAnimationFrame(seaLoop);
    剧场里循环播放每首的高光片段，点「整首」看全曲。 */
 var FO_BASE = "/api/fo/stage-fo/";
 function foVideo(song){ return FO_BASE + "fo-" + song.fo + "-1080.mp4"; }
-function foHl(song){ var sec = song.kind === "find" ? 21 : (song.finale ? 20 : 16); return FO_BASE + "fo-" + song.fo + "-hl" + sec + ".mp4"; }/* 2026-12-16：片段按场景时长切(16/20/21s) 播满整场；整首仍用 fo-N-1080.mp4 */
+function foHl(song){ var sec = song.kind === "find" ? 21 : (song.finale ? 20 : 16); return FO_BASE + "fo-" + song.fo + "-clip" + sec + ".mp4"; }/* 2026-12-16：片段按场景时长(16/20/21s) 从 1080p 原片 -c copy 无损切，不二次编码；整首仍用 fo-N-1080.mp4 */
 function foPoster(song){ return FO_BASE + "fo-" + song.fo + "-1080.jpg"; }
 var layers = [$("#layerA"), $("#layerB")], activeLayer = 0, activeVideo = null, currentSong = null;
 function setStageMedia(song, opts){
@@ -838,7 +838,7 @@ function setStageMedia(song, opts){
       if (p && p.catch) p.catch(function(){
         /* 2026-12-16：浏览器拦截「带声音自动播放」(iOS Safari 等) → 降级静音先播出来，别停在首帧/黑屏 */
         if (v.muted) return;
-        v.muted = true; state.sound = false;
+        v.muted = true; state.sound = false; state.autoMuted = true;
         try { setSegSound(false); } catch(e) {}
         try { applySound(); } catch(e) {}
         var p2 = v.play(); if (p2 && p2.catch) p2.catch(function(){});
@@ -1850,6 +1850,15 @@ document.addEventListener("keydown", function(e){
     if (sc && sc.kind === "song" && songByN[sc.n].kind === "call") doCall();
   }
 });
+/* 2026-12-16：被浏览器静音兜底后，用户随便点一下/碰一下屏幕，声音自己开起来 */
+function autoUnmute(){
+  if (!state.autoMuted) return;
+  state.autoMuted = false; state.sound = true;
+  try { setSegSound(true); } catch(e) {}
+  try { applySound(); } catch(e) {}
+}
+document.addEventListener("pointerdown", autoUnmute, true);
+document.addEventListener("touchstart", autoUnmute, true);
 document.addEventListener("visibilitychange", function(){
   if (document.hidden && activeVideo) activeVideo.pause();
   else if (!document.hidden && activeVideo && !state.paused && !state.overlayOpen && state.entered){
