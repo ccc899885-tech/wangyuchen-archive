@@ -834,7 +834,16 @@ function setStageMedia(song, opts){
     var startAt = 0, segLen = song.len || 10, started = false;
     function playSeg(){
       if (activeVideo !== v || state.paused || state.overlayOpen) return;
-      var p = v.play(); if (p && p.catch) p.catch(function(){});
+      var p = v.play();
+      if (p && p.catch) p.catch(function(){
+        /* 2026-12-16：浏览器拦截「带声音自动播放」(iOS Safari 等) → 降级静音先播出来，别停在首帧/黑屏 */
+        if (v.muted) return;
+        v.muted = true; state.sound = false;
+        try { setSegSound(false); } catch(e) {}
+        try { applySound(); } catch(e) {}
+        var p2 = v.play(); if (p2 && p2.catch) p2.catch(function(){});
+        try { toast("浏览器不让自动出声 · 已静音播放；点「现场声」再开"); } catch(e) {}
+      });
       fadeVolume(v, .55, 1300);
     }
     v.addEventListener("playing", function(){ v.classList.add("playing"); });
