@@ -807,7 +807,7 @@ requestAnimationFrame(seaLoop);
    剧场里循环播放每首的高光片段，点「整首」看全曲。 */
 var FO_BASE = "/api/fo/stage-fo/";
 function foVideo(song){ return FO_BASE + "fo-" + song.fo + "-1080.mp4"; }
-function foHl(song){ return FO_BASE + "fo-" + song.fo + "-hl" + (song.hlv || "") + ".mp4"; }/* 剧场高光用 10s 小片段秒开；整首用 fo-N-1080.mp4 */
+function foHl(song){ var sec = song.kind === "find" ? 21 : (song.finale ? 20 : 16); return FO_BASE + "fo-" + song.fo + "-hl" + sec + ".mp4"; }/* 2026-12-16：片段按场景时长切(16/20/21s) 播满整场；整首仍用 fo-N-1080.mp4 */
 function foPoster(song){ return FO_BASE + "fo-" + song.fo + "-1080.jpg"; }
 var layers = [$("#layerA"), $("#layerB")], activeLayer = 0, activeVideo = null, currentSong = null;
 function setStageMedia(song, opts){
@@ -1098,7 +1098,7 @@ function sceneSong(sc){
   startSegClock(dur, "《" + s.title + "》片段");
   later(function(){ state.watched[s.n] = true; renderNP(); }, 6000);
   var nxt = songByN[s.n + 1];
-  if (nxt){ var pv = document.createElement("video"); pv.preload = "auto"; pv.muted = true; pv.src = foVideo(nxt); }
+  if (nxt){ var pv = document.createElement("video"); pv.preload = "auto"; pv.muted = true; pv.src = foHl(nxt); }
   scheduleLines(s.lines, 2100, isFind ? 5200 : 4300);
   if (s.kind === "call"){
     later(function(){ $("#callBtn").classList.remove("hidden"); }, 2400);
@@ -1863,10 +1863,8 @@ sizeSea();
 applyTransform();
 setSegSound(true);
 applySound();
-/* 入场页背后先亮起舞台氛围 */
+/* 入场页背后先亮起舞台氛围 —— 2026-12-16 站长：开头不应该有在播的视频，只留幕布半开 */
 theatre.className = "curtain-half";
-setStageMedia(songByN[1]);
-if (activeVideo) activeVideo.muted = true;
 renderNP();
 })();
 </script>
