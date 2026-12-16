@@ -622,7 +622,7 @@ var SONGS = [
   lines:["有些旋律，听一遍就忘不掉。","全场安静下来，只剩灯海在呼吸。","这一刻，时间好像被拉长了。"]},
  {n:5,title:"梦与旅人",dur:"6:24",video:"meng",acc:"#a8c8ec",kind:"watch",fo:5,wb:"RtwxvbWjD",start:216,len:9,
   lines:["云停在身后，珠帘垂下来。","旅人走进梦里，梦还没有醒。","按住「望远镜」，看看她的表情。"]},
- {n:6,title:"花之岛",dur:"3:58",video:"huazhidao",acc:"#c9a7eb",kind:"sway",fo:6,wb:"RtwF2AwLU",start:190,len:10,hlv:"2",
+ {n:6,title:"花之岛",dur:"3:58",video:"huazhidao",acc:"#c9a7eb",kind:"sway",fo:6,wb:"RtwF2AwLU",start:38,len:10,hlv:"b",hlv:"2",
   lines:["紫色的花，一夜之间开满舞台。","她站在花岛中间，像岛主。","花瓣落下来，落在灯海上。"]},
  {n:7,title:"赤月",dur:"2:25",video:"chiyue",acc:"#ff6b81",kind:"watch",fo:7,wb:"RtwJclcYv",start:66,len:10,
   lines:["一红一黑，竹影之间。","月亮是红的，她也是。","短短一首，全场没人舍得眨眼。"]},
@@ -755,7 +755,7 @@ function buildAudience(){
   document.documentElement.style.setProperty("--aud",
     state.seat === "top" ? "118px" : state.seat === "side" ? "92px" : "70px");
 }
-var sea = $("#sea"), seaCtx = sea.getContext("2d"), sticks = [], seaAcc = "#e9a7ba",
+var sea = $("#sea"), seaCtx = sea.getContext("2d"), sticks = [], seaAcc = "#8fe3ef",
     seaEnergy = .35, seaFlash = 0, swayBoost = 0;
 function sizeSea(){
   sea.width = innerWidth; sea.height = parseInt(getComputedStyle(sea).height,10) || 160;
@@ -807,7 +807,7 @@ requestAnimationFrame(seaLoop);
    剧场里循环播放每首的高光片段，点「整首」看全曲。 */
 var FO_BASE = "/api/fo/stage-fo/";
 function foVideo(song){ return FO_BASE + "fo-" + song.fo + "-1080.mp4"; }
-function foHl(song){ var sec = song.kind === "find" ? 21 : (song.finale ? 20 : 16); return FO_BASE + "fo-" + song.fo + "-clip" + sec + ".mp4"; }/* 2026-12-16：片段按场景时长(16/20/21s) 从 1080p 原片 -c copy 无损切，不二次编码；整首仍用 fo-N-1080.mp4 */
+function foHl(song){ var sec = song.kind === "find" ? 21 : (song.finale ? 20 : 16); return FO_BASE + "fo-" + song.fo + "-clip" + sec + (song.hlv || "") + ".mp4"; }/* 2026-12-16：片段按场景时长(16/20/21s) 从 1080p 原片 -c copy 无损切，不二次编码；整首仍用 fo-N-1080.mp4 */
 function foPoster(song){ return FO_BASE + "fo-" + song.fo + "-1080.jpg"; }
 var layers = [$("#layerA"), $("#layerB")], activeLayer = 0, activeVideo = null, currentSong = null;
 function setStageMedia(song, opts){
@@ -878,7 +878,7 @@ function setStageMedia(song, opts){
   activeLayer = 1-activeLayer;
   if (song){
     document.documentElement.style.setProperty("--acc", song.acc);
-    seaAcc = song.acc;
+    seaAcc = "#8fe3ef";
   }
   setTimeout(function(){
     if (!prev.classList.contains("on")){
@@ -1066,7 +1066,7 @@ function autoNext(ms){
 function sceneHouse(){
   theatre.className = "";
   beginTransition();
-  seaEnergy = .22; seaAcc = "#e9a7ba";
+  seaEnergy = .22; seaAcc = "#8fe3ef";
   setStageMedia(null, {img:FO_BASE+"fo-1-1080.jpg"});
   $("#skipBtn").classList.remove("hidden");
   subtitle("检票，入场。你的座位在" + state.seatName + "。", {who:"星 梦 剧 院"});
@@ -1123,7 +1123,7 @@ function sceneMC(){
      幕布再打开进入下一首。 */
   theatre.className = "blackout mc-dark";
   beginTransition();
-  seaEnergy = .34; seaAcc = "#e9a7ba";
+  seaEnergy = .34; seaAcc = "#8fe3ef";
   fadeOutActive();
   setStageMedia(null, {});
   subtitle("幕布合上，灯暗下来——她的声音从幕后传出来。", {who:"M C 时 间"});
@@ -1145,10 +1145,19 @@ function sceneMC(){
       }}
     ]);
   }, 6600);
+  /* 2026-12-16：不点选择也自己往下走，别停在 MC 黑屏像卡死 */
+  later(function(){
+    if (SCENES[state.sceneIdx].kind === "mc" && !state.choices.mc){
+      state.choices.mc = "安静听着她";
+      addHeat(60);
+      subtitle("有些心意，不用喊出来，灯海替你说了。", {prompt:true});
+      later(nextScene, 3000);
+    }
+  }, 15000);
 }
 function sceneIntermission(){
   theatre.className = "curtain-half house-up";
-  seaEnergy = .18; seaAcc = "#d9b26a";
+  seaEnergy = .18; seaAcc = "#8fe3ef";
   setStageMedia(null, {img:FO_BASE+"fo-6-1080.jpg"});
   titleCard("幕 间", "中场休息", "上半场结束 · 灯亮了", 1900);
   subtitle("中场休息。大家站起来活动，你也伸了个懒腰。", {who:"幕 间"});
@@ -1172,11 +1181,19 @@ function sceneIntermission(){
       }}
     ]);
   }, 3400);
+  /* 2026-12-16：中场不点也自动继续 */
+  later(function(){
+    if (SCENES[state.sceneIdx].kind === "intermission" && !state.choices.intermission){
+      state.choices.intermission = "中场翻了节目单";
+      subtitle("下半场有《One life》，还有《岁》。值得等。", {prompt:true});
+      later(nextScene, 3200);
+    }
+  }, 15000);
 }
 function sceneEncore(){
   theatre.className = "blackout";
   beginTransition();
-  seaEnergy = .55; seaAcc = "#ffd98a";
+  seaEnergy = .55; seaAcc = "#8fe3ef";
   subtitle("最后一首唱完，灯全暗了。", {who:"安 可"});
   later(function(){ subtitle("没有人走。所有人都在等同一件事。"); }, 3000);
   later(function(){
@@ -1214,7 +1231,7 @@ function sceneEncore(){
 var encoreHolding = false;
 function sceneCurtainCall(){
   theatre.className = "curtain-open house-up";
-  seaEnergy = .8; seaAcc = "#ffd98a";
+  seaEnergy = .8; seaAcc = "#8fe3ef";
   setStageMedia(songByN[19]);
   applySound();
   titleCard("谢 幕", "全场起立", "掌声停不下来", 2000);
@@ -1237,7 +1254,7 @@ function sceneCurtainCall(){
 }
 function sceneExit(){
   theatre.className = "curtain-half house-up";
-  seaEnergy = .16; seaAcc = "#e9a7ba";
+  seaEnergy = .16; seaAcc = "#8fe3ef";
   setStageMedia(null, {img:FO_BASE+"fo-19-1080.jpg"});
   subtitle("灯亮了，人群慢慢往外走。", {who:"散 场"});
   later(function(){ subtitle("走出剧院，夜风有点凉。"); }, 3400);
