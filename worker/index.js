@@ -325,7 +325,8 @@ function isTrackHost(request) {
 // 是否 HTML 页面请求（首页 / 目录 / .html）——决定缓存策略与是否注入 RUM beacon
 function isHtmlPath(url) {
   const p = url.pathname;
-  return p === '/' || p.endsWith('/') || p.endsWith('.html');
+  /* 无扩展名页面路由（/stage /theater /day 等）也当 HTML：否则边缘缓存会把旧页面钉住 */
+  return p === '/' || p.endsWith('/') || p.endsWith('.html') || p === '/stage' || p === '/theater' || p === '/day';
 }
 
 /* ---------------- Cloudflare Web Analytics（RUM）beacon 注入 ----------------
