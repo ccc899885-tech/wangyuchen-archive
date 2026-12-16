@@ -1,9 +1,9 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-12-14T21:01:11.518Z",
-  "count": 894,
-  "matched": 610,
-  "replays": 288,
-  "clips": 606,
+  "updatedAt": "2026-12-16T18:58:32.265Z",
+  "count": 897,
+  "matched": 613,
+  "replays": 289,
+  "clips": 608,
   "targets": [
     {
       "mid": "1805448354",
@@ -29,6 +29,51 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV1mHmmzJEaN",
+      "title": "【王语晨】时间过得好快啊，本来以为自己大学刚毕业，猛然一想自己大学根本没毕业",
+      "created": 1797419641,
+      "date": "2026-12-16",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i1.hdslb.com/bfs/archive/d5566708d6665031ebfb0a9462a44bf536c7aeaa.jpg",
+      "url": "https://www.bilibili.com/video/BV1mHmmzJEaN",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨直播cut",
+      "liveId": "1339701338104991744",
+      "liveDate": "2026-12-15"
+    },
+    {
+      "bvid": "BV1QQUMzJEaX",
+      "title": "【王语晨】20261215 直播回放",
+      "created": 1797346436,
+      "date": "2026-12-15",
+      "titleDate": "2026-12-15",
+      "kind": "replay",
+      "cover": "http://i2.hdslb.com/bfs/archive/32b6ea7cfd69940293282899216205e674365011.jpg",
+      "url": "https://www.bilibili.com/video/BV1QQUMzJEaX",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨直播回放",
+      "liveId": "1339701338104991744",
+      "liveDate": "2026-12-15"
+    },
+    {
+      "bvid": "BV19kUKzmEQg",
+      "title": "【王语晨】想和大家说些心里话，有时候说出来很轻松的事情，其实内心是特别焦虑，特别在意的，希望大家能够多理解下自己的心情",
+      "created": 1797334954,
+      "date": "2026-12-15",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i1.hdslb.com/bfs/archive/87fbecc585667f3b4985fdda015fac02fd63c9b7.jpg",
+      "url": "https://www.bilibili.com/video/BV19kUKzmEQg",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨直播cut",
+      "liveId": "1338633101279825920",
+      "liveDate": "2026-12-12"
+    },
     {
       "bvid": "BV1RUCRzgEP1",
       "title": "【王语晨】不是威胁我不让我上外务吗？怎么又把我安排上去了？",
