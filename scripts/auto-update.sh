@@ -95,7 +95,7 @@ run_once() {
 
   echo "[4/5] 推送到 GitHub (main) ..."
   if [ -n "${GH_TOKEN:-}" ]; then
-    git push "https://${GH_TOKEN}@github.com/winccctan/wangyuchen-archive.git" main
+    git push "https://${GH_TOKEN}@github.com/ccc899885-tech/wangyuchen-archive.git" main
   else
     git push origin main
   fi

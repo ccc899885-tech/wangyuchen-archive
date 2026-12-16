@@ -1388,7 +1388,7 @@ async function handleStatsBody(url, env, kv, wantJson) {
 // 粉丝点「刷新」应当**立即**真的触发抓取，不再像以前那样被 15 分钟冷却挡住。
 const SCRAPE_COOLDOWN_MIN = 1;
 async function handleScrape(env) {
-  const repo = (env && env.REPO) || 'winccctan/wangyuchen-archive';
+  const repo = (env && env.REPO) || 'ccc899885-tech/wangyuchen-archive';
   // token 来源：优先 KV（运行时读取，Git 构建也能用），否则退回 dashboard Secret(env.GH_TOKEN)
   let token = env && env.GH_TOKEN;
   if (!token && env && env.SECRETS && typeof env.SECRETS.get === 'function') {
@@ -1451,7 +1451,7 @@ async function handleScrape(env) {
 // 最小重启间隔（防止 GitHub 抖动导致狂拉）；主要判据是「上一轮还在不在跑」
 const WATCH_COOLDOWN_MIN = 2;
 async function triggerPushWatch(env) {
-  const repo = (env && env.REPO) || 'winccctan/wangyuchen-archive';
+  const repo = (env && env.REPO) || 'ccc899885-tech/wangyuchen-archive';
   let token = env && env.GH_TOKEN;
   if (!token && env && env.SECRETS && typeof env.SECRETS.get === 'function') {
     token = await env.SECRETS.get('GH_TOKEN');
@@ -1685,7 +1685,7 @@ async function isGhAuthorized(request, env) {
     });
     if (!r.ok) return false;
     const u = await r.json();
-    return !!u && String(u.login) === 'winccctan';
+    return !!u && ['ccc899885-tech', 'winccctan'].includes(String(u.login));
   } catch (_) { return false; }
 }
 

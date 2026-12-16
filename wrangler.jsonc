@@ -39,7 +39,7 @@
   ],
   // /scrape 手动触发抓取用（非敏感，可明文）：GitHub 仓库名。
   "vars": {
-    "REPO": "winccctan/wangyuchen-archive"
+    "REPO": "ccc899885-tech/wangyuchen-archive"
   },
   // Cron 触发器：Cloudflare 边缘自动派发（worker/index.js 的 scheduled()，用 event.cron 区分）。
   // 两条各管一件事：
