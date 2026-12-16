@@ -686,6 +686,7 @@ requestAnimationFrame(seaLoop);
    剧场里循环播放每首的高光片段，点「整首」看全曲。 */
 var FO_BASE = "https://idol.wyc0518.cc/api/fo/stage-fo/";
 function foVideo(song){ return FO_BASE + "fo-" + song.fo + "-1080.mp4"; }
+function foHl(song){ return FO_BASE + "fo-" + song.fo + "-hl.mp4"; }/* 剧场高光：10s 小片段(1–7MB) 秒开；整首仍用 fo-N-1080.mp4 */
 function foPoster(song){ return FO_BASE + "fo-" + song.fo + ".jpg"; }
 var layers = [$("#layerA"), $("#layerB")], activeLayer = 0, activeVideo = null, currentSong = null;
 function setStageMedia(song, opts){
@@ -700,17 +701,19 @@ function setStageMedia(song, opts){
     v.poster = foPoster(song);
     v.playsInline = true; v.preload = "auto";
     v.muted = !state.sound; v.volume = .55;
-    v.src = foVideo(song);
+    v.src = foHl(song);
     next.appendChild(v);
     var vig = document.createElement("div"); vig.className = "vig"; next.appendChild(vig);
     activeVideo = v;
-    var startAt = song.start || 0, segLen = song.len || 10, started = false;
+    /* 2026-12-16: hl 片段本身就是 [start, start+len]，无需 seek（startAt=0） */
+    var startAt = 0, segLen = song.len || 10, started = false;
     function playSeg(){
       if (activeVideo !== v || state.paused || state.overlayOpen) return;
       var p = v.play(); if (p && p.catch) p.catch(function(){});
     }
     v.addEventListener("loadedmetadata", function(){
-      try{ v.currentTime = startAt; }catch(e){ playSeg(); }
+      if (startAt > 0){ try{ v.currentTime = startAt; }catch(e){ playSeg(); } }
+      else { started = true; playSeg(); }
     });
     v.addEventListener("seeked", function(){
       if (!started){ started = true; playSeg(); }
@@ -1369,7 +1372,7 @@ function openFull(song){
   state.overlayOpen = true;
   if (activeVideo) activeVideo.pause();
   $("#fullTitle").textContent = "《" + song.title + "》 · 整首";
-  $("#fullMeta").textContent = actOf(song.n) + " · " + song.n + "/19 · " + song.dur + " · 全景 FO 720p";
+  $("#fullMeta").textContent = actOf(song.n) + " · " + song.n + "/19 · " + song.dur + " · 全景 FO 1080p";
   $("#fullWeibo").href = "https://weibo.com/7730075207/" + song.wb;
   var v = $("#fullVideo");
   v.poster = foPoster(song);
