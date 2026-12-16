@@ -265,7 +265,7 @@
     background:rgba(217,178,106,.1)}
   .prog-row .p-full:hover{border-color:var(--gold);background:rgba(217,178,106,.2)}
 
-  /* ================= 完整首 ================= */
+  /* ================= 整首 ================= */
   #fullOverlay{position:fixed;inset:0;z-index:80;background:#020107;display:flex;
     flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
   #fullOverlay .full-head{display:flex;align-items:center;gap:12px;
@@ -359,7 +359,7 @@
     <div class="np-meta" id="npMeta"></div>
   </div>
   <div id="controls" class="hidden">
-    <button class="ctl" id="fullBtn" type="button"><span class="ic">▶</span>完整首</button>
+    <button class="ctl" id="fullBtn" type="button"><span class="ic">▶</span>整首</button>
     <button class="ctl" id="photoBtn" type="button"><span class="ic">◎</span>拍照</button>
     <button class="ctl" id="binoBtn" type="button" aria-label="按住举起望远镜"><span class="ic">⌖</span>望远镜</button>
     <button class="ctl primary-ctl" id="nextBtn" type="button"><span class="ic">›</span>下一首</button>
@@ -410,7 +410,7 @@
     </div>
 
     <button class="btn primary" id="enterBtn" type="button">检 票 入 场</button>
-    <p class="entry-note">像真的进剧场一样看完整场：幕布、灯海、打 call、安可，一首都不少。<br/>中途可以翻节目单跳首，喜欢哪首就点「完整首」看整首，也可以举望远镜、拍照留念。</p>
+    <p class="entry-note">像真的进剧场一样看完整场：幕布、灯海、打 call、安可，一首都不少。<br/>中途可以翻节目单跳首，喜欢哪首就点「整首」看全曲，也可以举望远镜、拍照留念。</p>
   </div>
 </section>
 
@@ -425,7 +425,7 @@
       <button class="btn primary small" id="progClose" type="button">回到座位</button>
       <button class="btn small" id="progRestart" type="button">从头再看一场</button>
     </div>
-    <p class="fine">19 首舞台画面全部取自本场全景 FO，点每首旁的「完整首」看整首。<br/>
+    <p class="fine">19 首舞台画面全部取自本场全景 FO，点每首旁的「整首」看全曲。<br/>
       <a href="https://idol.wyc0518.cc/stage" target="_blank" rel="noopener">去看整场全景 FO →</a></p>
   </div>
 </div>
@@ -451,11 +451,11 @@
   </div>
 </div>
 
-<!-- 完整首 -->
-<div id="fullOverlay" class="hidden" role="dialog" aria-label="看完整首">
+<!-- 整首 -->
+<div id="fullOverlay" class="hidden" role="dialog" aria-label="看整首">
   <div class="full-head">
     <div class="full-title">
-      <h2 id="fullTitle">完整首</h2>
+      <h2 id="fullTitle">整首</h2>
       <p id="fullMeta"></p>
     </div>
     <button class="btn small" id="fullClose" type="button">回到剧场</button>
@@ -467,7 +467,7 @@
     <button class="btn primary small" id="fullBack" type="button">看完这首 · 回到剧场</button>
     <a class="btn small" id="fullWeibo" style="text-decoration:none;display:inline-flex;align-items:center"
        href="https://idol.wyc0518.cc/stage" target="_blank" rel="noopener">原微博看高清 ↗</a>
-    <p class="note">站内完整版为 720p 全景 FO；想看 1080p / 4K，点「原微博看高清」。剧场暂停在你离开的那一刻，回去接着演。</p>
+    <p class="note">站内完整版已是 1080p 全景 FO；想看 4K，点「原微博看高清」。剧场暂停在你离开的那一刻，回去接着演。</p>
   </div>
 </div>
 
@@ -683,7 +683,7 @@ requestAnimationFrame(seaLoop);
 
 /* ================= 舞台画面层 ================= */
 /* 全景 FO 完整版直链（纪念站 idol.wyc0518.cc，稳定地址、支持跨站播放与拖动）；
-   剧场里循环播放每首的高光片段，点「完整首」看整首。 */
+   剧场里循环播放每首的高光片段，点「整首」看全曲。 */
 var FO_BASE = "https://idol.wyc0518.cc/api/fo/stage-fo/";
 function foVideo(song){ return FO_BASE + "fo-" + song.fo + "-1080.mp4"; }
 function foPoster(song){ return FO_BASE + "fo-" + song.fo + ".jpg"; }
@@ -1330,8 +1330,8 @@ function renderProgramme(){
       });
       var full = document.createElement("button");
       full.type = "button"; full.className = "p-full";
-      full.textContent = "完整首";
-      full.setAttribute("aria-label", "看《"+s.title+"》完整首");
+      full.textContent = "整首";
+      full.setAttribute("aria-label", "看《"+s.title+"》整首");
       full.addEventListener("click", function(){
         $("#progOverlay").classList.add("hidden");
         openFull(s);
@@ -1359,14 +1359,14 @@ function closeOverlay(el){
     var p = activeVideo.play(); if (p && p.catch) p.catch(function(){});
   }
 }
-/* ================= 看完整首 ================= */
+/* ================= 看整首 ================= */
 var fullSong = null;
 function openFull(song){
   if (!song) return;
   fullSong = song;
   state.overlayOpen = true;
   if (activeVideo) activeVideo.pause();
-  $("#fullTitle").textContent = "《" + song.title + "》 · 完整首";
+  $("#fullTitle").textContent = "《" + song.title + "》 · 整首";
   $("#fullMeta").textContent = actOf(song.n) + " · " + song.n + "/19 · " + song.dur + " · 全景 FO 720p";
   $("#fullWeibo").href = "https://weibo.com/7730075207/" + song.wb;
   var v = $("#fullVideo");

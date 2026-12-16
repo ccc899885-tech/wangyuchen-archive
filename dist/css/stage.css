@@ -80,6 +80,12 @@ body.book-only .stage-fluff { display: none; }
 /* 顶部两个入口并排（花絮现场 / 全景 FO） */
 .stage-top-badges { display: flex; align-items: center; justify-content: center; gap: 8px; pointer-events: none; }
 .stage-focus-btn { pointer-events: auto; font-family: inherit; cursor: pointer; }
+/* 沉浸式看 FO：跳转 ./theater（2026-12-16 站长） */
+a.stage-theater-link { text-decoration: none; }
+@media (max-width: 480px) {
+  .stage-top-badges { gap: 5px; flex-wrap: wrap; max-width: calc(100vw - 104px); }
+  .stage-top-badge { letter-spacing: 1px; padding: 4px 9px; font-size: 10px; }
+}
 
 /* ===== 全景 FO 弹层：11.28 站姐横屏全场直拍，一条接一条 ===== */
 .fo-mask { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center;
