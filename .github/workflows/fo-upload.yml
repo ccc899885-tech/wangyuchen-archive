@@ -1,6 +1,6 @@
 name: Stage FO upload
 
-# 全景 FO：把《在人间凑数的日子》20 首站姐全景直拍转 720p 上传 R2，
+# 全景 FO：把《在人间凑数的日子》20 首站姐全景直拍取微博 1080p 原片、原封装上传 R2，
 # 并提交 site/data/stage-focus.js（仓库里只有几百字节的清单，视频 560MB 不进 git）。
 #
 # 为什么在 CI 跑：R2 凭证只在 GitHub Secrets 里（R2_ACCOUNT_ID / R2_ACCESS_KEY_ID /
@@ -64,7 +64,7 @@ jobs:
           ffmpeg -version | head -1
           aws --version
 
-      - name: 转码 720p → 上传 R2 → 生成清单
+      - name: 转封装 1080p → 上传 R2 → 生成清单
         env:
           R2_BUCKET: ${{ secrets.R2_BUCKET }}
           R2_ENDPOINT: https://${{ secrets.R2_ACCOUNT_ID }}.r2.cloudflarestorage.com

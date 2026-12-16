@@ -633,7 +633,8 @@ function buildAudience(){
   document.documentElement.style.setProperty("--aud",
     state.seat === "top" ? "128px" : state.seat === "side" ? "106px" : "88px");
 }
-var sea = $("#sea"), seaCtx = sea.getContext("2d"), sticks = [], seaAcc = "#e9a7ba",
+var SEA_ACC = "#8fe3ef"; /* 2026-12-16 站长：应援棒灯海固定水蓝色，不随歌曲变色 */
+var sea = $("#sea"), seaCtx = sea.getContext("2d"), sticks = [], seaAcc = SEA_ACC,
     seaEnergy = .35, seaFlash = 0, swayBoost = 0;
 function sizeSea(){
   sea.width = innerWidth; sea.height = parseInt(getComputedStyle(sea).height,10) || 160;
@@ -684,7 +685,7 @@ requestAnimationFrame(seaLoop);
 /* 全景 FO 完整版直链（纪念站 idol.wyc0518.cc，稳定地址、支持跨站播放与拖动）；
    剧场里循环播放每首的高光片段，点「完整首」看整首。 */
 var FO_BASE = "https://idol.wyc0518.cc/api/fo/stage-fo/";
-function foVideo(song){ return FO_BASE + "fo-" + song.fo + "-720.mp4"; }
+function foVideo(song){ return FO_BASE + "fo-" + song.fo + "-1080.mp4"; }
 function foPoster(song){ return FO_BASE + "fo-" + song.fo + ".jpg"; }
 var layers = [$("#layerA"), $("#layerB")], activeLayer = 0, activeVideo = null, currentSong = null;
 function setStageMedia(song, opts){
@@ -734,7 +735,7 @@ function setStageMedia(song, opts){
   activeLayer = 1-activeLayer;
   if (song){
     document.documentElement.style.setProperty("--acc", song.acc);
-    seaAcc = song.acc;
+    seaAcc = SEA_ACC;
   }
   setTimeout(function(){
     if (!prev.classList.contains("on")){
@@ -878,7 +879,7 @@ function autoNext(ms){
 
 function sceneHouse(){
   theatre.className = "";
-  seaEnergy = .22; seaAcc = "#e9a7ba";
+  seaEnergy = .22; seaAcc = SEA_ACC;
   setStageMedia(null, {img:FO_BASE+"fo-1.jpg"});
   subtitle("检票，入场。你的座位在" + state.seatName + "。", {who:"星 梦 剧 院"});
   later(function(){ subtitle("广播响起：演出即将开始，请将手机调至静音。"); }, 3000);
@@ -943,7 +944,7 @@ function sceneMC(){
 }
 function sceneIntermission(){
   theatre.className = "curtain-half house-up";
-  seaEnergy = .18; seaAcc = "#d9b26a";
+  seaEnergy = .18; seaAcc = SEA_ACC;
   setStageMedia(null, {img:FO_BASE+"fo-6.jpg"});
   titleCard("幕 间", "中场休息", "上半场结束 · 灯亮了", 3000);
   subtitle("中场休息。大家站起来活动，你也伸了个懒腰。", {who:"幕 间"});
@@ -970,7 +971,7 @@ function sceneIntermission(){
 }
 function sceneEncore(){
   theatre.className = "blackout";
-  seaEnergy = .55; seaAcc = "#ffd98a";
+  seaEnergy = .55; seaAcc = SEA_ACC;
   subtitle("最后一首唱完，灯全暗了。", {who:"安 可"});
   later(function(){ subtitle("没有人走。所有人都在等同一件事。"); }, 3000);
   later(function(){
@@ -1008,7 +1009,7 @@ function sceneEncore(){
 var encoreHolding = false;
 function sceneCurtainCall(){
   theatre.className = "curtain-open house-up";
-  seaEnergy = .8; seaAcc = "#ffd98a";
+  seaEnergy = .8; seaAcc = SEA_ACC;
   setStageMedia(songByN[19]);
   applySound();
   titleCard("谢 幕", "全场起立", "掌声停不下来", 3200);
@@ -1031,7 +1032,7 @@ function sceneCurtainCall(){
 }
 function sceneExit(){
   theatre.className = "curtain-half house-up";
-  seaEnergy = .16; seaAcc = "#e9a7ba";
+  seaEnergy = .16; seaAcc = SEA_ACC;
   setStageMedia(null, {img:FO_BASE+"fo-19.jpg"});
   subtitle("灯亮了，人群慢慢往外走。", {who:"散 场"});
   later(function(){ subtitle("走出剧院，夜风有点凉。"); }, 3400);

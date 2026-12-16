@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-把一场公演的全部「全景 fo」转成 720p 上传 R2，并生成 site/data/stage-focus.js。
+把一场公演的全部「全景 fo」转成 1080p（2026-12-16 起取微博 mp4_1080p 原片，-c copy 重封装）上传 R2，并生成 site/data/stage-focus.js。
 
 为什么视频不进仓库：11.28 一场就 87 分钟、20 条、约 560MB，进 git 会让 clone 和每次
 Cloudflare 构建都变慢一大截。视频放 R2 的 stage-fo/ 前缀，前端通过 worker 的
@@ -54,6 +54,22 @@ def fetch_list(cookie, pages=2):
     return items
 
 
+def best_url(mi):
+    """2026-12-16 站长：全景 FO 应该是 1080p。微博 media_info.playback_list 里同一条视频有
+    mp4_2160p60 / mp4_1440p60 / mp4_1080p / mp4_720p 多档（mp4_720p_mp4 只是最老那档），
+    优先取 mp4_1080p（1920×1080 H.264），没有才回退 720p 老字段。"""
+    pl = mi.get("playback_list") or []
+    def defof(x):
+        return x.get("definition") or (x.get("play_info") or {}).get("definition") or (x.get("play_info") or {}).get("label") or x.get("label") or ""
+    for want in ("mp4_1080p",):
+        for x in pl:
+            if defof(x) == want:
+                u = (x.get("play_info") or {}).get("url") or x.get("url") or ""
+                if u:
+                    return u
+    return mi.get("mp4_1080p") or mi.get("mp4_720p_mp4") or mi.get("stream_url_hd") or ""
+
+
 def pick(mb):
     pi = mb.get("page_info") or {}
     mi = pi.get("media_info") or {}
@@ -61,7 +77,7 @@ def pick(mb):
         "id": mb.get("mblogid"),
         "at": mb.get("created_at", ""),
         "dur": int(mi.get("duration") or 0),
-        "url": mi.get("mp4_720p_mp4") or mi.get("stream_url_hd") or "",
+        "url": best_url(mi),
         "is_video": pi.get("object_type") == "video" or pi.get("type") == "11",
     }
 
@@ -74,18 +90,17 @@ def download(url, dest):
 
 
 def transcode(src, out):
-    cmd = [FF, "-y", "-i", src, "-vf", "scale=-2:720",
-           "-c:v", "libx264", "-preset", "fast", "-crf", "27",
-           "-maxrate", "1100k", "-bufsize", "2200k",
-           "-c:a", "aac", "-b:a", "64k", "-ac", "1",
-           "-movflags", "+faststart", out]
+    # 2026-12-16：1080p 源本身就是 H.264 1920×1080 30fps（~3.3Mbps）+ AAC 立体声，
+    # 不再二次压缩（旧做法 scale=-2:720 + crf27 + 1100k 把 1080p 砍成 720p 还压糊了）。
+    # 直接 -c copy + faststart 重封装做流式播放（几秒完成，零画质损失）。
+    cmd = [FF, "-y", "-i", src, "-c", "copy", "-movflags", "+faststart", out]
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
 def poster(src, out, dur):
     ts = min(6, max(1, dur * 0.12))
     subprocess.run([FF, "-y", "-ss", str(ts), "-i", src, "-frames:v", "1",
-                    "-vf", "scale=-2:720", "-q:v", "3", out],
+                    "-vf", "scale=1920:1080", "-q:v", "3", out],
                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
@@ -118,7 +133,7 @@ def main():
             log(f"⚠️ 第 {i} 首《{song}》没对上 {mid}（可能被删/改可见性），跳过")
             continue
         src = os.path.join(TMP, f"src-{i}.mp4")
-        out = os.path.join(TMP, f"fo-{i}-720.mp4")
+        out = os.path.join(TMP, f"fo-{i}-1080.mp4")
         jpg = os.path.join(TMP, f"fo-{i}.jpg")
         if not (os.path.exists(out) and os.path.getsize(out) > 100000):
             log(f"{i:2d}. 下载 {song} …")
@@ -131,7 +146,7 @@ def main():
                 pass
         poster(out, jpg, m["dur"])
         mb_size = round(os.path.getsize(out) / 1048576, 1)
-        key = f"stage-fo/fo-{i}-720.mp4"
+        key = f"stage-fo/fo-{i}-1080.mp4"
         if not NO_UPLOAD:
             subprocess.run(["aws", "s3", "cp", out, f"s3://{os.environ['R2_BUCKET']}/{key}",
                             "--endpoint-url", os.environ["R2_ENDPOINT"],
