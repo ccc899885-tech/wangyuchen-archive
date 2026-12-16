@@ -49,6 +49,7 @@ const files = [
   'admin-7f2a.html', // 行程后台（隐藏地址 + 密码；不在站内暴露入口，页面 noindex）
   'wish-admin-7f2a.html', // 寄语审核后台（隐藏地址 + 密码；复用 admin:pass，不在站内暴露入口）
   'stage.html', // 舞台纪念页「在人间凑数的日子」（独立页，单独链接，不挂主页）
+  'theater.html', // 沉浸式剧场「在人间凑数的日子」子页面 /theater（独立页，2026-12-16 发布）
   'css/style.css',
   'css/stage.css',
   'css/ticket.css', // 抽票根浮层样式（寄语页单独引，不需要整份 demo.css）
