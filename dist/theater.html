@@ -368,7 +368,7 @@
 
 <!-- 入场 -->
 <section id="entry" aria-label="剧场入口">
-  <img class="bgimg" src="https://idol.wyc0518.cc/api/fo/stage-fo/fo-1.jpg" alt="" />
+  <img class="bgimg" src="https://idol.wyc0518.cc/api/fo/stage-fo/fo-1-1080.jpg" alt="" />
   <div class="veil"></div>
   <div class="entry-inner">
     <div class="marquee">
@@ -687,7 +687,7 @@ requestAnimationFrame(seaLoop);
 var FO_BASE = "https://idol.wyc0518.cc/api/fo/stage-fo/";
 function foVideo(song){ return FO_BASE + "fo-" + song.fo + "-1080.mp4"; }
 function foHl(song){ return FO_BASE + "fo-" + song.fo + "-hl.mp4"; }/* 剧场高光：10s 小片段(1–7MB) 秒开；整首仍用 fo-N-1080.mp4 */
-function foPoster(song){ return FO_BASE + "fo-" + song.fo + ".jpg"; }
+function foPoster(song){ return FO_BASE + "fo-" + song.fo + "-1080.jpg"; }
 var layers = [$("#layerA"), $("#layerB")], activeLayer = 0, activeVideo = null, currentSong = null;
 function setStageMedia(song, opts){
   opts = opts || {};
@@ -709,7 +709,14 @@ function setStageMedia(song, opts){
     var startAt = 0, segLen = song.len || 10, started = false;
     function playSeg(){
       if (activeVideo !== v || state.paused || state.overlayOpen) return;
-      var p = v.play(); if (p && p.catch) p.catch(function(){});
+      var p = v.play();
+      if (p && p.catch) p.catch(function(){
+        /* 2026-12-16：浏览器自动播放拦截（带声音）时降级静音先播，别只剩一张黑/海报 */
+        if (v.muted) return;
+        v.muted = true; state.sound = false; setSegSound(false); applySound();
+        var p2 = v.play(); if (p2 && p2.catch) p2.catch(function(){});
+        toast("浏览器不让自动出声 · 已静音播放；点「现场声」再开");
+      });
     }
     v.addEventListener("loadedmetadata", function(){
       if (startAt > 0){ try{ v.currentTime = startAt; }catch(e){ playSeg(); } }
@@ -885,7 +892,7 @@ function autoNext(ms){
 function sceneHouse(){
   theatre.className = "";
   seaEnergy = .22; seaAcc = SEA_ACC;
-  setStageMedia(null, {img:FO_BASE+"fo-1.jpg"});
+  setStageMedia(null, {img:FO_BASE+"fo-1-1080.jpg"});
   subtitle("检票，入场。你的座位在" + state.seatName + "。", {who:"星 梦 剧 院"});
   later(function(){ subtitle("广播响起：演出即将开始，请将手机调至静音。"); }, 3000);
   later(function(){ subtitle("灯，一盏一盏暗下来。旁边的人握紧了应援棒。"); }, 6200);
@@ -950,7 +957,7 @@ function sceneMC(){
 function sceneIntermission(){
   theatre.className = "curtain-half house-up";
   seaEnergy = .18; seaAcc = SEA_ACC;
-  setStageMedia(null, {img:FO_BASE+"fo-6.jpg"});
+  setStageMedia(null, {img:FO_BASE+"fo-6-1080.jpg"});
   titleCard("幕 间", "中场休息", "上半场结束 · 灯亮了", 3000);
   subtitle("中场休息。大家站起来活动，你也伸了个懒腰。", {who:"幕 间"});
   later(function(){
@@ -1038,7 +1045,7 @@ function sceneCurtainCall(){
 function sceneExit(){
   theatre.className = "curtain-half house-up";
   seaEnergy = .16; seaAcc = SEA_ACC;
-  setStageMedia(null, {img:FO_BASE+"fo-19.jpg"});
+  setStageMedia(null, {img:FO_BASE+"fo-19-1080.jpg"});
   subtitle("灯亮了，人群慢慢往外走。", {who:"散 场"});
   later(function(){ subtitle("走出剧院，夜风有点凉。"); }, 3400);
   later(function(){
@@ -1288,7 +1295,7 @@ function capturePhoto(){
       finish();
     };
     img.crossOrigin = "anonymous";
-    img.src = s && s.fo ? foPoster(s) : FO_BASE+"fo-20.jpg";
+    img.src = s && s.fo ? foPoster(s) : FO_BASE+"fo-20-1080.jpg";
   }
 }
 $("#photoBtn").addEventListener("click", capturePhoto);
@@ -1506,7 +1513,7 @@ function drawPoster(){
   };
   var last = state.photos[state.photos.length-1];
   if (!last) img.crossOrigin = "anonymous";
-  img.src = last ? last.url : FO_BASE+"fo-20.jpg";
+  img.src = last ? last.url : FO_BASE+"fo-20-1080.jpg";
 }
 $("#posterSave").addEventListener("click", function(){
   if (!posterURL){ drawPoster(); toast("海报生成中，稍等一下再保存"); return; }

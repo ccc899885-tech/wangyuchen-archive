@@ -18,7 +18,7 @@ window.__STAGE_FOCUS__ = {
    "date": "11-28",
    "time": "20:12",
    "src": "/api/fo/stage-fo/fo-1-1080.mp4",
-   "poster": "/api/fo/stage-fo/fo-1.jpg",
+   "poster": "/api/fo/stage-fo/fo-1-1080.jpg",
    "link": "https://weibo.com/7730075207/Rtvo2ziqC",
    "size": 108.4
   },
@@ -30,7 +30,7 @@ window.__STAGE_FOCUS__ = {
    "date": "11-28",
    "time": "20:33",
    "src": "/api/fo/stage-fo/fo-2-1080.mp4",
-   "poster": "/api/fo/stage-fo/fo-2.jpg",
+   "poster": "/api/fo/stage-fo/fo-2-1080.jpg",
    "link": "https://weibo.com/7730075207/RtvwDB7et",
    "size": 30.4
   },
@@ -42,7 +42,7 @@ window.__STAGE_FOCUS__ = {
    "date": "11-28",
    "time": "21:04",
    "src": "/api/fo/stage-fo/fo-3-1080.mp4",
-   "poster": "/api/fo/stage-fo/fo-3.jpg",
+   "poster": "/api/fo/stage-fo/fo-3-1080.jpg",
    "link": "https://weibo.com/7730075207/RtvJ8ExoN",
    "size": 54.5
   },
@@ -54,7 +54,7 @@ window.__STAGE_FOCUS__ = {
    "date": "11-28",
    "time": "22:29",
    "src": "/api/fo/stage-fo/fo-4-1080.mp4",
-   "poster": "/api/fo/stage-fo/fo-4.jpg",
+   "poster": "/api/fo/stage-fo/fo-4-1080.jpg",
    "link": "https://weibo.com/7730075207/RtwhJpWrz",
    "size": 75.3
   },
@@ -66,7 +66,7 @@ window.__STAGE_FOCUS__ = {
    "date": "11-28",
    "time": "23:08",
    "src": "/api/fo/stage-fo/fo-5-1080.mp4",
-   "poster": "/api/fo/stage-fo/fo-5.jpg",
+   "poster": "/api/fo/stage-fo/fo-5-1080.jpg",
    "link": "https://weibo.com/7730075207/RtwxvbWjD",
    "size": 76.1
   },
@@ -78,7 +78,7 @@ window.__STAGE_FOCUS__ = {
    "date": "11-28",
    "time": "23:26",
    "src": "/api/fo/stage-fo/fo-6-1080.mp4",
-   "poster": "/api/fo/stage-fo/fo-6.jpg",
+   "poster": "/api/fo/stage-fo/fo-6-1080.jpg",
    "link": "https://weibo.com/7730075207/RtwF2AwLU",
    "size": 84.2
   },
@@ -90,7 +90,7 @@ window.__STAGE_FOCUS__ = {
    "date": "11-28",
    "time": "23:36",
    "src": "/api/fo/stage-fo/fo-7-1080.mp4",
-   "poster": "/api/fo/stage-fo/fo-7.jpg",
+   "poster": "/api/fo/stage-fo/fo-7-1080.jpg",
    "link": "https://weibo.com/7730075207/RtwJclcYv",
    "size": 34.3
   },
@@ -102,7 +102,7 @@ window.__STAGE_FOCUS__ = {
    "date": "11-29",
    "time": "00:10",
    "src": "/api/fo/stage-fo/fo-8-1080.mp4",
-   "poster": "/api/fo/stage-fo/fo-8.jpg",
+   "poster": "/api/fo/stage-fo/fo-8-1080.jpg",
    "link": "https://weibo.com/7730075207/RtwWG9fJW",
    "size": 84
   },
@@ -114,7 +114,7 @@ window.__STAGE_FOCUS__ = {
    "date": "11-29",
    "time": "01:01",
    "src": "/api/fo/stage-fo/fo-9-1080.mp4",
-   "poster": "/api/fo/stage-fo/fo-9.jpg",
+   "poster": "/api/fo/stage-fo/fo-9-1080.jpg",
    "link": "https://weibo.com/7730075207/RtxhmpiH0",
    "size": 117.8
   },
@@ -126,7 +126,7 @@ window.__STAGE_FOCUS__ = {
    "date": "11-29",
    "time": "00:56",
    "src": "/api/fo/stage-fo/fo-10-1080.mp4",
-   "poster": "/api/fo/stage-fo/fo-10.jpg",
+   "poster": "/api/fo/stage-fo/fo-10-1080.jpg",
    "link": "https://weibo.com/7730075207/RtxflmpCc",
    "size": 73.5
   },
@@ -138,7 +138,7 @@ window.__STAGE_FOCUS__ = {
    "date": "11-29",
    "time": "01:24",
    "src": "/api/fo/stage-fo/fo-11-1080.mp4",
-   "poster": "/api/fo/stage-fo/fo-11.jpg",
+   "poster": "/api/fo/stage-fo/fo-11-1080.jpg",
    "link": "https://weibo.com/7730075207/RtxqZsSEY",
    "size": 108.8
   },
@@ -150,7 +150,7 @@ window.__STAGE_FOCUS__ = {
    "date": "11-29",
    "time": "00:58",
    "src": "/api/fo/stage-fo/fo-12-1080.mp4",
-   "poster": "/api/fo/stage-fo/fo-12.jpg",
+   "poster": "/api/fo/stage-fo/fo-12-1080.jpg",
    "link": "https://weibo.com/7730075207/Rtxg6xv6x",
    "size": 48.5
   },
@@ -162,7 +162,7 @@ window.__STAGE_FOCUS__ = {
    "date": "11-29",
    "time": "01:46",
    "src": "/api/fo/stage-fo/fo-13-1080.mp4",
-   "poster": "/api/fo/stage-fo/fo-13.jpg",
+   "poster": "/api/fo/stage-fo/fo-13-1080.jpg",
    "link": "https://weibo.com/7730075207/RtxzQ2OXI",
    "size": 66.5
   },
@@ -174,7 +174,7 @@ window.__STAGE_FOCUS__ = {
    "date": "11-29",
    "time": "03:08",
    "src": "/api/fo/stage-fo/fo-14-1080.mp4",
-   "poster": "/api/fo/stage-fo/fo-14.jpg",
+   "poster": "/api/fo/stage-fo/fo-14-1080.jpg",
    "link": "https://weibo.com/7730075207/Rty7ay0on",
    "size": 71.1
   },
@@ -186,7 +186,7 @@ window.__STAGE_FOCUS__ = {
    "date": "11-29",
    "time": "08:13",
    "src": "/api/fo/stage-fo/fo-15-1080.mp4",
-   "poster": "/api/fo/stage-fo/fo-15.jpg",
+   "poster": "/api/fo/stage-fo/fo-15-1080.jpg",
    "link": "https://weibo.com/7730075207/RtA7301m6",
    "size": 71.5
   },
@@ -198,7 +198,7 @@ window.__STAGE_FOCUS__ = {
    "date": "11-29",
    "time": "07:46",
    "src": "/api/fo/stage-fo/fo-16-1080.mp4",
-   "poster": "/api/fo/stage-fo/fo-16.jpg",
+   "poster": "/api/fo/stage-fo/fo-16-1080.jpg",
    "link": "https://weibo.com/7730075207/RtzVMwJcP",
    "size": 79
   },
@@ -210,7 +210,7 @@ window.__STAGE_FOCUS__ = {
    "date": "11-29",
    "time": "08:14",
    "src": "/api/fo/stage-fo/fo-17-1080.mp4",
-   "poster": "/api/fo/stage-fo/fo-17.jpg",
+   "poster": "/api/fo/stage-fo/fo-17-1080.jpg",
    "link": "https://weibo.com/7730075207/RtA7haYji",
    "size": 60.2
   },
@@ -222,7 +222,7 @@ window.__STAGE_FOCUS__ = {
    "date": "11-29",
    "time": "08:29",
    "src": "/api/fo/stage-fo/fo-18-1080.mp4",
-   "poster": "/api/fo/stage-fo/fo-18.jpg",
+   "poster": "/api/fo/stage-fo/fo-18-1080.jpg",
    "link": "https://weibo.com/7730075207/RtAdquLn2",
    "size": 57.5
   },
@@ -234,7 +234,7 @@ window.__STAGE_FOCUS__ = {
    "date": "11-29",
    "time": "08:38",
    "src": "/api/fo/stage-fo/fo-19-1080.mp4",
-   "poster": "/api/fo/stage-fo/fo-19.jpg",
+   "poster": "/api/fo/stage-fo/fo-19-1080.jpg",
    "link": "https://weibo.com/7730075207/RtAh4hk5U",
    "size": 47.3
   },
@@ -246,7 +246,7 @@ window.__STAGE_FOCUS__ = {
    "date": "11-29",
    "time": "08:41",
    "src": "/api/fo/stage-fo/fo-20-1080.mp4",
-   "poster": "/api/fo/stage-fo/fo-20.jpg",
+   "poster": "/api/fo/stage-fo/fo-20-1080.jpg",
    "link": "https://weibo.com/7730075207/RtAifpldO",
    "size": 54.9
   }

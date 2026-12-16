@@ -134,7 +134,7 @@ def main():
             continue
         src = os.path.join(TMP, f"src-{i}.mp4")
         out = os.path.join(TMP, f"fo-{i}-1080.mp4")
-        jpg = os.path.join(TMP, f"fo-{i}.jpg")
+        jpg = os.path.join(TMP, f"fo-{i}-1080.jpg")
         if not (os.path.exists(out) and os.path.getsize(out) > 100000):
             log(f"{i:2d}. 下载 {song} …")
             download(m["url"], src)
@@ -151,14 +151,14 @@ def main():
             subprocess.run(["aws", "s3", "cp", out, f"s3://{os.environ['R2_BUCKET']}/{key}",
                             "--endpoint-url", os.environ["R2_ENDPOINT"],
                             "--content-type", "video/mp4", "--only-show-errors"], check=True)
-            subprocess.run(["aws", "s3", "cp", jpg, f"s3://{os.environ['R2_BUCKET']}/stage-fo/fo-{i}.jpg",
+            subprocess.run(["aws", "s3", "cp", jpg, f"s3://{os.environ['R2_BUCKET']}/stage-fo/fo-{i}-1080.jpg",
                             "--endpoint-url", os.environ["R2_ENDPOINT"],
                             "--content-type", "image/jpeg", "--only-show-errors"], check=True)
         rows.append({
             "n": i, "id": mid, "song": song, "dur": m["dur"],
             "date": "", "time": (m["at"][11:16] if len(m["at"]) > 16 else ""),
             "src": "/api/fo/" + key,
-            "poster": "/api/fo/stage-fo/fo-%d.jpg" % i,
+            "poster": "/api/fo/stage-fo/fo-%d-1080.jpg" % i,
             "link": f"https://weibo.com/{UID}/{mid}",
             "size": mb_size,
         })
