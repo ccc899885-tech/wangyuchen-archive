@@ -84,6 +84,7 @@
     box-shadow:inset 0 -70px 90px rgba(0,0,0,.72);transition:transform 2.1s cubic-bezier(.7,0,.2,1)}
   .curtain.l{left:0;transform:translateX(0)}
   .curtain.r{right:0;transform:translateX(0)}
+  #theatre.fastcurtain .curtain{transition-duration:.6s} /* 换场幕布快速合拢再开 */
   #theatre.curtain-open .curtain.l{transform:translateX(-93%)}
   #theatre.curtain-open .curtain.r{transform:translateX(93%)}
   #theatre.curtain-half .curtain.l{transform:translateX(-58%)}
@@ -93,6 +94,7 @@
   #theatre.house-up #houseLight{opacity:1}
   #blackout{position:absolute;inset:0;z-index:9;background:#020107;opacity:0;pointer-events:none;transition:opacity .65s}
   #theatre.blackout #blackout{opacity:1}
+  #theatre.dim #blackout{opacity:.6} /* MC 时间：暗场 */
   #binoVig{position:absolute;inset:0;z-index:13;pointer-events:none;opacity:0;transition:opacity .35s;
     background:radial-gradient(ellipse 62% 54% at 50% 46%,transparent 58%,rgba(0,0,0,.88) 88%)}
   #theatre.bino #binoVig{opacity:1}
@@ -108,6 +110,10 @@
     font-family:var(--serif);font-size:clamp(17px,3.4vw,25px);font-weight:600;letter-spacing:.1em;line-height:1.65;
     text-shadow:0 2px 18px rgba(0,0,0,.92),0 0 42px rgba(0,0,0,.7);opacity:0;transition:opacity .55s}
   #subtitle.show{opacity:1}
+  #skipIntro{position:absolute;left:50%;bottom:calc(var(--aud) + 96px);transform:translateX(-50%);z-index:22;
+    padding:7px 18px;border-radius:999px;border:1px solid rgba(255,224,170,.5);background:rgba(10,12,20,.55);
+    color:#ffe0aa;font-size:12.5px;letter-spacing:.1em;cursor:pointer;backdrop-filter:blur(6px)}
+  #skipIntro.hidden{display:none}
   #subtitle.prompt{color:#ffe2a8}
   #subtitle .who{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.42em;text-indent:.42em;
     color:var(--gold);margin-bottom:7px;font-weight:500}
@@ -347,6 +353,7 @@
     <img alt="刚拍的现场照片" /><span>点我保存</span>
   </button>
 
+  <button id="skipIntro" class="hidden" type="button">跳过开场 ›</button>
   <div class="hud tl hidden" id="hudTL">
     <button class="pill" id="progBtn" type="button">节目单</button>
     <button class="pill" id="pauseBtn" type="button" aria-pressed="false">暂停</button>
@@ -500,7 +507,7 @@ var SONGS = [
   lines:["有些旋律，听一遍就忘不掉。","全场安静下来，只剩灯海在呼吸。","这一刻，时间好像被拉长了。"]},
  {n:5,title:"梦与旅人",dur:"6:24",video:"meng",acc:"#a8c8ec",kind:"watch",fo:5,wb:"RtwxvbWjD",start:216,len:9,
   lines:["云停在身后，珠帘垂下来。","旅人走进梦里，梦还没有醒。","按住「望远镜」，看看她的表情。"]},
- {n:6,title:"花之岛",dur:"3:58",video:"huazhidao",acc:"#c9a7eb",kind:"sway",fo:6,wb:"RtwF2AwLU",start:196,len:10,
+ {n:6,title:"花之岛",dur:"3:58",video:"huazhidao",acc:"#c9a7eb",kind:"sway",fo:6,wb:"RtwF2AwLU",start:38,len:10,hlv:"b",
   lines:["紫色的花，一夜之间开满舞台。","她站在花岛中间，像岛主。","花瓣落下来，落在灯海上。"]},
  {n:7,title:"赤月",dur:"2:25",video:"chiyue",acc:"#ff6b81",kind:"watch",fo:7,wb:"RtwJclcYv",start:66,len:10,
   lines:["一红一黑，竹影之间。","月亮是红的，她也是。","短短一首，全场没人舍得眨眼。"]},
@@ -686,13 +693,25 @@ requestAnimationFrame(seaLoop);
    剧场里循环播放每首的高光片段，点「整首」看全曲。 */
 var FO_BASE = "https://idol.wyc0518.cc/api/fo/stage-fo/";
 function foVideo(song){ return FO_BASE + "fo-" + song.fo + "-1080.mp4"; }
-function foHl(song){ return FO_BASE + "fo-" + song.fo + "-hl.mp4"; }/* 剧场高光：10s 小片段(1–7MB) 秒开；整首仍用 fo-N-1080.mp4 */
-function foPoster(song){ return FO_BASE + "fo-" + song.fo + "-1080.jpg"; }
+function foHl(song){ return FO_BASE + "fo-" + song.fo + "-hl" + (song.hlv || "") + ".mp4"; }/* 剧场高光：10s 小片段(1–7MB) 秒开；整首仍用 fo-N-1080.mp4 */
+function foPoster(song){ return FO_BASE + "fo-" + song.fo + "-1080" + (song.hlv || "") + ".jpg"; }
 var layers = [$("#layerA"), $("#layerB")], activeLayer = 0, activeVideo = null, currentSong = null;
+/* 2026-12-16 音效淡入淡出 */
+function fadeVol(v, to, ms){
+  try{
+    var from = v.volume, t0 = performance.now();
+    (function step(){
+      var k = Math.min(1, (performance.now() - t0) / ms);
+      v.volume = Math.max(0, Math.min(1, from + (to - from) * k));
+      if (k < 1) requestAnimationFrame(step);
+    })();
+  }catch(e){}
+}
 function setStageMedia(song, opts){
   opts = opts || {};
   currentSong = song;
   var next = layers[1-activeLayer], prev = layers[activeLayer];
+  if (activeVideo) fadeVol(activeVideo, 0, 280);
   next.innerHTML = "";
   activeVideo = null;
   if (song && song.fo){
@@ -709,6 +728,7 @@ function setStageMedia(song, opts){
     var startAt = 0, segLen = song.len || 10, started = false;
     function playSeg(){
       if (activeVideo !== v || state.paused || state.overlayOpen) return;
+      try{ v.volume = 0; fadeVol(v, .55, 380); }catch(e){}
       var p = v.play();
       if (p && p.catch) p.catch(function(){
         /* 2026-12-16：浏览器自动播放拦截（带声音）时降级静音先播，别只剩一张黑/海报 */
@@ -878,6 +898,7 @@ function goScene(idx){
   findZoom = null; applyTransform();
   state.sceneIdx = idx;
   var sc = SCENES[idx];
+  var sk = $("#skipIntro"); if (sk) sk.classList.toggle("hidden", !(sc.kind === "house" || sc.kind === "act"));
   renderNP();
   ({house:sceneHouse, act:sceneAct, song:sceneSong, mc:sceneMC,
     intermission:sceneIntermission, encore:sceneEncore,
@@ -902,19 +923,24 @@ function sceneHouse(){
 function sceneAct(sc){
   theatre.className = "curtain-half house-up";
   seaEnergy = .3;
-  titleCard("星 梦 剧 院", sc.name.split(" · ")[0], sc.name.split(" · ")[1] || "", 3000);
+  titleCard("星 梦 剧 院", sc.name.split(" · ")[0], sc.name.split(" · ")[1] || "", 1500);
   subtitle(sc.name + "，即将开始。");
   autoNext(3600);
 }
 function sceneSong(sc){
   var s = songByN[sc.n];
   state.watched[s.n] = true;
-  theatre.className = "curtain-open";
+  /* 2026-12-16 换场：幕布先合拢(0.6s)再拉开，配「换场」提示，不再硬切/整屏压黑 */
+  var sceneAtSong = state.sceneIdx;
+  theatre.className = "fastcurtain";
+  subtitle("换 场 · 下一首《" + s.title + "》", {who:"幕 间"});
+  setTimeout(function(){ if (state.sceneIdx === sceneAtSong) theatre.className = "curtain-open"; }, 560);
   seaEnergy = s.kind === "call" ? .85 : s.kind === "sway" ? .5 : .42;
   setStageMedia(s);
   applySound();
+  applause(false); /* 换场掌声桥接 */
   titleCard(s.finale ? "终 章 · 安 可" : "第 " + s.n + " / 19 首", s.title,
-    actOf(s.n) + " · " + s.dur, 2700);
+    actOf(s.n) + " · " + s.dur, 1700);
   var isFind = s.kind === "find";
   var dur = isFind ? 21000 : s.finale ? 20000 : 15500;
   scheduleLines(s.lines, 2900, isFind ? 5200 : 4300);
@@ -932,9 +958,10 @@ function sceneSong(sc){
   autoNext(dur);
 }
 function sceneMC(){
-  theatre.className = "curtain-open house-up";
-  seaEnergy = .38;
-  setStageMedia(songByN[4]);
+  /* 2026-12-16：MC 时间应该是暗场（半幕+压暗+定格，不播视频） */
+  theatre.className = "curtain-half dim";
+  seaEnergy = .3;
+  setStageMedia(null, {img: FO_BASE + "fo-4-1080.jpg"});
   subtitle("她走回舞台中央，喘了口气，朝观众席笑。", {who:"M C 时 间"});
   later(function(){ subtitle("你忽然觉得，今晚不会只是「看一场演出」。"); }, 3400);
   later(function(){
@@ -958,7 +985,7 @@ function sceneIntermission(){
   theatre.className = "curtain-half house-up";
   seaEnergy = .18; seaAcc = SEA_ACC;
   setStageMedia(null, {img:FO_BASE+"fo-6-1080.jpg"});
-  titleCard("幕 间", "中场休息", "上半场结束 · 灯亮了", 3000);
+  titleCard("幕 间", "中场休息", "上半场结束 · 灯亮了", 1800);
   subtitle("中场休息。大家站起来活动，你也伸了个懒腰。", {who:"幕 间"});
   later(function(){
     showChoices([
@@ -1024,7 +1051,7 @@ function sceneCurtainCall(){
   seaEnergy = .8; seaAcc = SEA_ACC;
   setStageMedia(songByN[19]);
   applySound();
-  titleCard("谢 幕", "全场起立", "掌声停不下来", 3200);
+  titleCard("谢 幕", "全场起立", "掌声停不下来", 2000);
   subtitle("她鞠躬，鞠了很久。", {who:"谢 幕"});
   later(function(){ subtitle("你站起来鼓掌，手心拍得发烫。"); applause(true); burst(110); }, 3600);
   later(function(){
@@ -1355,6 +1382,12 @@ function renderProgramme(){
   });
 }
 function jumpToSong(n){
+  /* 2026-12-16：暂停状态下从节目单跳首 → 自动解除暂停、清掉暂停提示 */
+  if (state.paused){
+    state.paused = false;
+    var pb = $("#pauseBtn"); if (pb){ pb.textContent = "暂停"; pb.setAttribute("aria-pressed", "false"); }
+    hideSubtitle();
+  }
   for (var i=0;i<SCENES.length;i++){
     if (SCENES[i].kind === "song" && SCENES[i].n === n){ goScene(i); return; }
   }
@@ -1418,6 +1451,7 @@ $("#fullVideo").addEventListener("ended", function(){
 document.addEventListener("keydown", function(e){
   if (e.key === "Escape" && !$("#fullOverlay").classList.contains("hidden")) closeFull();
 });
+$("#skipIntro").addEventListener("click", function(){ jumpToSong(1); });
 $("#progBtn").addEventListener("click", function(){
   renderProgramme();
   openOverlay($("#progOverlay"));
