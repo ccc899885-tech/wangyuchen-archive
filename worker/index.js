@@ -60,8 +60,21 @@ export default {
       return handleStats(url, env);
     }
 
-    // 统计页面只放 GitHub Pages 备份站；主域名上直接当作不存在（备份站不经 Worker，不受影响）
+    // 统计页面：2026-12-16 起原 GitHub Pages 备份站失效（仓库私有 ⇒ GitHub Pages 404）。
+    // 主域名上仍不公开：必须带统计口令 ?k=<STATS_KEY> 才返回页面（页面内的数据接口同样要 k），否则一律 404。
     if (url.pathname === '/stats.html') {
+      const kv = env && env.SECRETS;
+      let skey = STATS_KEY;
+      if (kv && typeof kv.get === 'function') {
+        try { skey = (await kv.get('STATS_KEY')) || STATS_KEY; } catch (_) { /* 用默认值 */ }
+      }
+      if (url.searchParams.get('k') !== skey) return new Response('Not Found', { status: 404 });
+      if (env && env.ASSETS) {
+        const h = new Headers(request.headers);
+        h.set('accept-encoding', 'identity');
+        const res = await env.ASSETS.fetch(new Request(url.origin + '/stats.html', { headers: h }));
+        return applyFreshPolicy(await injectRum(res), url);
+      }
       return new Response('Not Found', { status: 404 });
     }
 
