@@ -1,9 +1,9 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-12-17T10:59:39.488Z",
-  "count": 897,
-  "matched": 613,
-  "replays": 289,
-  "clips": 608,
+  "updatedAt": "2026-12-17T17:57:44.407Z",
+  "count": 899,
+  "matched": 615,
+  "replays": 290,
+  "clips": 609,
   "targets": [
     {
       "mid": "1805448354",
@@ -29,6 +29,36 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV1S8UtzKEzd",
+      "title": "【王语晨】20261217 直播回放",
+      "created": 1797524243,
+      "date": "2026-12-18",
+      "titleDate": "2026-12-17",
+      "kind": "replay",
+      "cover": "http://i0.hdslb.com/bfs/archive/294c498925536c585e64e22b0571dbe5c94ab29f.jpg",
+      "url": "https://www.bilibili.com/video/BV1S8UtzKEzd",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨直播回放",
+      "liveId": "1340452194265927680",
+      "liveDate": "2026-12-17"
+    },
+    {
+      "bvid": "BV11rmdzBELE",
+      "title": "【王语晨】2026 SNH48 GROUP女团水上运动会VLOG（下）-cut",
+      "created": 1797505175,
+      "date": "2026-12-17",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i1.hdslb.com/bfs/archive/43fd94f7b3d7d51a7926547009c5cca004aef270.jpg",
+      "url": "https://www.bilibili.com/video/BV11rmdzBELE",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨官方视频cut",
+      "liveId": "1339701338104991744",
+      "liveDate": "2026-12-15"
+    },
     {
       "bvid": "BV1mHmmzJEaN",
       "title": "【王语晨】时间过得好快啊，本来以为自己大学刚毕业，猛然一想自己大学根本没毕业",
