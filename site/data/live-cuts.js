@@ -1,9 +1,9 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-12-18T05:26:06.103Z",
-  "count": 903,
-  "matched": 618,
+  "updatedAt": "2026-12-18T15:08:32.700Z",
+  "count": 905,
+  "matched": 620,
   "replays": 291,
-  "clips": 612,
+  "clips": 614,
   "targets": [
     {
       "mid": "1805448354",
@@ -29,6 +29,36 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV1NgUez5EBZ",
+      "title": "【王语晨】外务录音最不吃压力之人，外务方总监在外面寒暄聊天，没注意到录音室里的自己，只能在里面玩手机",
+      "created": 1797597424,
+      "date": "2026-12-18",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i0.hdslb.com/bfs/archive/cb276d3c7182dec3e74a7f85e0a5b3d6a29888ce.jpg",
+      "url": "https://www.bilibili.com/video/BV1NgUez5EBZ",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨直播cut",
+      "liveId": "1340452194265927680",
+      "liveDate": "2026-12-17"
+    },
+    {
+      "bvid": "BV1KfU4ztECA",
+      "title": "【王语晨】真的没有一个人吗(⁎⁍̴̛ᴗ⁍̴̛⁎)",
+      "created": 1797529355,
+      "date": "2026-12-18",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i1.hdslb.com/bfs/archive/32627bcbe73cc8998c74c087acaa82055b4b8afb.jpg",
+      "url": "https://www.bilibili.com/video/BV1KfU4ztECA",
+      "up": "忘记自己是猪",
+      "mid": "1805448354",
+      "collection": "",
+      "liveId": "1340452194265927680",
+      "liveDate": "2026-12-17"
+    },
     {
       "bvid": "BV1S8UtzKEzd",
       "title": "【王语晨】20261217 直播回放",
