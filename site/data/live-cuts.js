@@ -1,9 +1,9 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-12-17T23:39:51.173Z",
-  "count": 899,
-  "matched": 615,
-  "replays": 290,
-  "clips": 609,
+  "updatedAt": "2026-12-18T05:26:06.103Z",
+  "count": 903,
+  "matched": 618,
+  "replays": 291,
+  "clips": 612,
   "targets": [
     {
       "mid": "1805448354",
@@ -25,7 +25,7 @@ window.LIVE_CUTS = {
     "358477444:season:6805043": 2,
     "358477444:season:2812669": 2,
     "1805448354:space": 3,
-    "358477444:space": 14,
+    "358477444:space": 16,
     "358477444:season:9680293": 2
   },
   "cuts": [
@@ -10231,6 +10231,21 @@ window.LIVE_CUTS = {
       "collection": "合集·王语晨公演cut"
     },
     {
+      "bvid": "BV1AKNLeXEb9",
+      "title": "【王语晨】20250208 直播回放",
+      "created": 1739035768,
+      "date": "2025-02-09",
+      "titleDate": "2025-02-08",
+      "kind": "replay",
+      "cover": "http://i0.hdslb.com/bfs/archive/bbf2b118007b19282584ed827663bcd9a21f0c09.jpg",
+      "url": "https://www.bilibili.com/video/BV1AKNLeXEb9",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "",
+      "liveId": "1095105790586195968",
+      "liveDate": "2025-02-08"
+    },
+    {
       "bvid": "BV1WAD1YKEWN",
       "title": "【王语晨】20241109 直播回放",
       "created": 1731185666,
@@ -10573,6 +10588,19 @@ window.LIVE_CUTS = {
       "collection": "合集·王语晨公演cut"
     },
     {
+      "bvid": "BV1nqs6eTEfo",
+      "title": "【王语晨】20240925 GNZ48 声乐考核cut",
+      "created": 1727265936,
+      "date": "2024-09-25",
+      "titleDate": "2024-09-25",
+      "kind": "cut",
+      "cover": "http://i2.hdslb.com/bfs/archive/ff3bfa0e8beeb37759285212681800005bea52cf.jpg",
+      "url": "https://www.bilibili.com/video/BV1nqs6eTEfo",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": ""
+    },
+    {
       "bvid": "BV1zzsbeKEgU",
       "title": "【王语晨】20240922 team NIII《天枢之弈》公演cut",
       "created": 1727141197,
@@ -10655,6 +10683,21 @@ window.LIVE_CUTS = {
       "liveDate": "2024-08-21"
     },
     {
+      "bvid": "BV1VKWaeYEXb",
+      "title": "【王语晨】2024 SNH48Group 年度青春盛典   GNZ48官方花絮cut",
+      "created": 1724224055,
+      "date": "2024-08-21",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i0.hdslb.com/bfs/archive/3436ea126fde276fd299f81ef4de983751997f53.jpg",
+      "url": "https://www.bilibili.com/video/BV1VKWaeYEXb",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "",
+      "liveId": "1032068305648422912",
+      "liveDate": "2024-08-18"
+    },
+    {
       "bvid": "BV1mVpyeHENi",
       "title": "【王语晨】20240818 直播回放",
       "created": 1724028439,
@@ -10724,6 +10767,21 @@ window.LIVE_CUTS = {
       "collection": "合集·王语晨直播回放",
       "liveId": "1030624327803670528",
       "liveDate": "2024-08-14"
+    },
+    {
+      "bvid": "BV15KeEeHE3b",
+      "title": "【杨若惜&王语晨】半夜叫嘻嘻酱吃宵夜的晨晨酱",
+      "created": 1723629682,
+      "date": "2024-08-14",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i2.hdslb.com/bfs/archive/8e0212b51a8b0cffa7a62d37861f33e54078c6ff.jpg",
+      "url": "https://www.bilibili.com/video/BV15KeEeHE3b",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "",
+      "liveId": "1030232765038923776",
+      "liveDate": "2024-08-13"
     },
     {
       "bvid": "BV1GuYyeHEAK",
