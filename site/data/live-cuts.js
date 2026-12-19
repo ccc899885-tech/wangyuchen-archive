@@ -1,9 +1,9 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-12-19T14:14:54.783Z",
-  "count": 906,
-  "matched": 621,
-  "replays": 291,
-  "clips": 615,
+  "updatedAt": "2026-12-19T19:52:06.115Z",
+  "count": 908,
+  "matched": 623,
+  "replays": 292,
+  "clips": 616,
   "targets": [
     {
       "mid": "1805448354",
@@ -29,6 +29,36 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV1nMUjzQEx9",
+      "title": "一个给cc送苹果的人都没有吗(┯_┯）《王语晨》",
+      "created": 1797699188,
+      "date": "2026-12-20",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i2.hdslb.com/bfs/archive/9ac9be88f7a4e6ec15aa979df1142fee2fba83f6.jpg",
+      "url": "https://www.bilibili.com/video/BV1nMUjzQEx9",
+      "up": "忘记自己是猪",
+      "mid": "1805448354",
+      "collection": "",
+      "liveId": "1341184995986575360",
+      "liveDate": "2026-12-19"
+    },
+    {
+      "bvid": "BV1mjU7zNE6m",
+      "title": "【王语晨】20261219 直播回放",
+      "created": 1797692174,
+      "date": "2026-12-19",
+      "titleDate": "2026-12-19",
+      "kind": "replay",
+      "cover": "http://i0.hdslb.com/bfs/archive/72049f32ea474c89ccce63c8d45a0b74cc6b19b3.jpg",
+      "url": "https://www.bilibili.com/video/BV1mjU7zNE6m",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨直播回放",
+      "liveId": "1341168727506096128",
+      "liveDate": "2026-12-19"
+    },
     {
       "bvid": "BV1o9U5zGEAp",
       "title": "【王语晨】等我哪天财富自由了，要叫所有粉丝凭贡献领奖励（目标A10，每人领十万块）",
