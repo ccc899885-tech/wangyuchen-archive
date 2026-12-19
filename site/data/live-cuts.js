@@ -1,9 +1,9 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-12-19T05:15:27.518Z",
-  "count": 905,
-  "matched": 620,
+  "updatedAt": "2026-12-19T14:14:54.783Z",
+  "count": 906,
+  "matched": 621,
   "replays": 291,
-  "clips": 614,
+  "clips": 615,
   "targets": [
     {
       "mid": "1805448354",
@@ -29,6 +29,21 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV1o9U5zGEAp",
+      "title": "【王语晨】等我哪天财富自由了，要叫所有粉丝凭贡献领奖励（目标A10，每人领十万块）",
+      "created": 1797679150,
+      "date": "2026-12-19",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i2.hdslb.com/bfs/archive/5a6e969d5ef0aa7fad5520582fb1ae9e6f7c7bf8.jpg",
+      "url": "https://www.bilibili.com/video/BV1o9U5zGEAp",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨直播cut",
+      "liveId": "1340452194265927680",
+      "liveDate": "2026-12-17"
+    },
     {
       "bvid": "BV1NgUez5EBZ",
       "title": "【王语晨】外务录音最不吃压力之人，外务方总监在外面寒暄聊天，没注意到录音室里的自己，只能在里面玩手机",
