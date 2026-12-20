@@ -1,0 +1,61 @@
+{
+  // 王语晨补档站：Cloudflare Worker（静态资源 + Workers AI 翻译代理）
+  // name 必须与 Cloudflare 仪表板中的 Worker 名称一致
+  "name": "wangyuchen-archive",
+  "compatibility_date": "2026-09-17",
+  // Worker 入口脚本（/translate 翻译代理、/ping 健康检查，其余透传静态资源）
+  "main": "worker/index.js",
+  // 静态站点资源目录（构建产物）。Worker 内通过 env.ASSETS 访问。
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true
+  },
+  // Workers AI 绑定：env.AI.run() 在 Cloudflare 边缘做翻译推理（不经过外部 IP，稳定、无需密钥）
+  "ai": {
+    "binding": "AI"
+  },
+  // KV：存放 GitHub PAT（GH_TOKEN），运行时读取，不进公开仓库、也不依赖 Git 构建注入 Secret。
+  // 键名填 GH_TOKEN（值 = 你的 PAT）。Git 构建不会注入 dashboard Secret，故用 KV 保证生效。
+  "kv_namespaces": [
+    { "binding": "SECRETS", "id": "ef32273095ad4a86953aa1222a11843b" },
+    // 数据 KV：存补档站全部数据（口袋发言按月分键 msg/YYYY-MM、live、performances、social、index）。
+    // 与 SECRETS 分离，避免大体积数据涨爆密钥命名空间。
+    // 【部署前必填】在 Cloudflare 控制台 Workers & Pages → KV → Create a namespace 新建一个，
+    // 命名如 wyc-archive-data，把它的「Namespace ID」替换到下面的 id 占位。
+    { "binding": "KV", "id": "bc641d8acc654e1faa12c0afac7aec2f" }
+  ],
+  // R2：全景 FO 视频（site 里只放几百字节的清单，560MB 视频放桶里，
+  // 由 worker 的 /api/fo/stage-fo/xxx.mp4 带 Range 直出）。
+  // 桶跟 fans-sync 用的是同一个（R2_BUCKET secret），这里只是给它加个绑定。
+  "r2_buckets": [
+    { "binding": "ARC", "bucket_name": "all48-arc" }
+  ],
+  // D1（SQLite）：存「口袋发言」—— 全站唯一持续增长、写得最频繁的数据。
+  // 免费额度 10 万写/天、500 万读/天，是 KV（1000 写/天）的 100 倍。
+  // 其余数据（live / performances / social / perf-cuts / live-cuts / index）仍留 KV：它们变化慢，每天只写 ~100 次。
+  "d1_databases": [
+    { "binding": "DB", "database_name": "wyc-archive-data", "database_id": "7408007c-bcf6-4d2d-8377-3443eec87180" }
+  ],
+  // /scrape 手动触发抓取用（非敏感，可明文）：GitHub 仓库名。
+  "vars": {
+    "REPO": "ccc899885-tech/wangyuchen-archive"
+  },
+  // Cron 触发器：Cloudflare 边缘自动派发（worker/index.js 的 scheduled()，用 event.cron 区分）。
+  // 两条各管一件事：
+  //   ① "* * * * *"（每分钟）—— 快车道：Worker 直查口袋最新发言，有新就立刻推 ⇒ 推送 1 分钟内到达。
+  //      只是 1 个轻量请求（且没人订阅时直接跳过），不写库、不动档案数据。
+  //   ② "*/5 * * * *"（每 5 分钟）—— 触发 GitHub Actions 跑全量抓取（档案数据的正路）+ 老检测兜底。
+  //      为什么不全押快车道：完整抓取要 1~2 分钟、要翻很多页，不适合每分钟跑。
+  // ⚠️ 若 Cloudflare 是用「Connect Git」部署且没读本文件的 cron，需要在仪表板
+  //    Workers → 本 Worker → Settings → Triggers → Cron Triggers 里手动加上这两条。
+  "triggers": {
+    "crons": ["* * * * *", "*/5 * * * *"]
+  },
+  // 🔴 口袋48 签名用的 pa.wasm：必须由 wrangler 预编译成 WebAssembly.Module 再 import。
+  //    Cloudflare 禁止运行时编译 wasm（实测报 "Wasm code generation disallowed by embedder"），
+  //    少了这条规则，import 进来的就只是原始字节，一调用 pa 签名就炸。
+  "rules": [
+    { "type": "CompiledWasm", "globs": ["**/*.wasm"] }
+  ]
+}
