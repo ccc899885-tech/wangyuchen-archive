@@ -1,9 +1,9 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-12-20T14:34:46.237Z",
-  "count": 909,
-  "matched": 623,
+  "updatedAt": "2026-12-20T23:36:23.260Z",
+  "count": 910,
+  "matched": 624,
   "replays": 292,
-  "clips": 617,
+  "clips": 618,
   "targets": [
     {
       "mid": "1805448354",
@@ -25,7 +25,7 @@ window.LIVE_CUTS = {
     "358477444:season:6805043": 2,
     "358477444:season:2812669": 2,
     "1805448354:space": 3,
-    "358477444:space": 16,
+    "358477444:space": 17,
     "358477444:season:9680293": 2
   },
   "cuts": [
@@ -11866,6 +11866,21 @@ window.LIVE_CUTS = {
       "collection": "合集·王语晨直播回放",
       "liveId": "1008124161666387968",
       "liveDate": "2024-06-13"
+    },
+    {
+      "bvid": "BV1D7421R7xb",
+      "title": "【庄雅雯】超绝可爱庄雅雯，我最喜欢王语晨",
+      "created": 1718187110,
+      "date": "2024-06-12",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i1.hdslb.com/bfs/archive/77268e2235cba55166bde896f56e46fe4d5ffc15.jpg",
+      "url": "https://www.bilibili.com/video/BV1D7421R7xb",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "",
+      "liveId": "1007073067838279680",
+      "liveDate": "2024-06-10"
     },
     {
       "bvid": "BV1wx4y1b7Kn",
