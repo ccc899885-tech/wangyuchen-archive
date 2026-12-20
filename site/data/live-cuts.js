@@ -1,9 +1,9 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-12-19T23:03:44.577Z",
-  "count": 908,
+  "updatedAt": "2026-12-20T14:34:46.237Z",
+  "count": 909,
   "matched": 623,
   "replays": 292,
-  "clips": 616,
+  "clips": 617,
   "targets": [
     {
       "mid": "1805448354",
@@ -29,6 +29,19 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV1CvUWzjEo7",
+      "title": "【王语晨】20261220 GNZ48 Team NIII《拾忆·TEAM NIII》巡演·北京站cut",
+      "created": 1797755940,
+      "date": "2026-12-20",
+      "titleDate": "2026-12-20",
+      "kind": "cut",
+      "cover": "http://i1.hdslb.com/bfs/archive/2242fba133c8968e047052b8e6bfa52d5875c69f.jpg",
+      "url": "https://www.bilibili.com/video/BV1CvUWzjEo7",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨公演cut"
+    },
     {
       "bvid": "BV1nMUjzQEx9",
       "title": "一个给cc送苹果的人都没有吗(┯_┯）《王语晨》",

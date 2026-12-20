@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-19T23:04:00.679Z",
-  "count": 1512,
+  "updatedAt": "2026-12-20T14:36:02.642Z",
+  "count": 1513,
   "targets": [
     {
       "mid": "2086351451",
@@ -30,6 +30,15 @@
     "2086351451:space": 2
   },
   "videos": [
+    {
+      "bvid": "BV1CvUWzjEo7",
+      "aid": 117817714149364,
+      "title": "【王语晨】20261220 GNZ48 Team NIII《拾忆·TEAM NIII》巡演·北京站cut",
+      "created": 1797755940,
+      "duration": 2043,
+      "play": 313,
+      "mid": "358477444"
+    },
     {
       "bvid": "BV1mjU7zNE6m",
       "aid": 117813536621439,
