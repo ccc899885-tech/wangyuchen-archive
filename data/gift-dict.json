@@ -1,12 +1,12 @@
 {
  "_comment": "礼物价目字典（自动合并产物，勿手改）。来源优先级：手工表 > 上次快照 > 官方在售。",
  "_note": "官方无「含下架」接口，限定礼物靠弹幕/房间记录里出现后人工核价补入 data/gift-prices.json。",
- "builtAt": 1795358280070,
+ "builtAt": 1797736683872,
  "officialLive": true,
  "counts": {
-  "total": 80,
-  "manual": 41,
-  "official": 29,
+  "total": 88,
+  "manual": 49,
+  "official": 36,
   "exclude": 23
  },
  "resolved": {
@@ -217,7 +217,7 @@
   },
   "“妤”你击掌": {
    "price": 48,
-   "via": "official",
+   "via": "snapshot",
    "id": "1302331954021863400"
   },
   "一杵清辉": {
@@ -409,6 +409,46 @@
    "price": 48,
    "via": "official",
    "id": "1160648774165270500"
+  },
+  "苹安满载": {
+   "price": 1200,
+   "via": "manual",
+   "id": ""
+  },
+  "圣诞暖屋": {
+   "price": 1200,
+   "via": "manual",
+   "id": ""
+  },
+  "姜饼可可": {
+   "price": 1200,
+   "via": "manual",
+   "id": ""
+  },
+  "冰上派对": {
+   "price": 1200,
+   "via": "manual",
+   "id": ""
+  },
+  "灯火圣诞": {
+   "price": 48,
+   "via": "manual",
+   "id": ""
+  },
+  "星愿驯鹿": {
+   "price": 48,
+   "via": "manual",
+   "id": ""
+  },
+  "共暖冬日": {
+   "price": 48,
+   "via": "manual",
+   "id": ""
+  },
+  "礼盒汪汪": {
+   "price": 48,
+   "via": "manual",
+   "id": ""
   }
  }
 }
