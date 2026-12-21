@@ -1,9 +1,9 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-12-20T23:36:23.260Z",
-  "count": 910,
-  "matched": 624,
-  "replays": 292,
-  "clips": 618,
+  "updatedAt": "2026-12-21T17:56:53.504Z",
+  "count": 912,
+  "matched": 626,
+  "replays": 293,
+  "clips": 619,
   "targets": [
     {
       "mid": "1805448354",
@@ -29,6 +29,36 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV185SAzPEN9",
+      "title": "【王语晨】20261221 直播回放",
+      "created": 1797870275,
+      "date": "2026-12-22",
+      "titleDate": "2026-12-21",
+      "kind": "replay",
+      "cover": "http://i2.hdslb.com/bfs/archive/a8a7b5a2870262bdb8e341ac09bb02c5a975a70c.jpg",
+      "url": "https://www.bilibili.com/video/BV185SAzPEN9",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨直播回放",
+      "liveId": "1341900147857887232",
+      "liveDate": "2026-12-21"
+    },
+    {
+      "bvid": "BV1NFSwzRESb",
+      "title": "【王语晨 李咏薇】什么时候让我跟你跳午夜恰恰？来马上换，直接换",
+      "created": 1797849875,
+      "date": "2026-12-21",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i1.hdslb.com/bfs/archive/45adb143dcc9ef288c62b35822a56f9439c97b0d.jpg",
+      "url": "https://www.bilibili.com/video/BV1NFSwzRESb",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨直播cut",
+      "liveId": "1341184995986575360",
+      "liveDate": "2026-12-19"
+    },
     {
       "bvid": "BV1CvUWzjEo7",
       "title": "【王语晨】20261220 GNZ48 Team NIII《拾忆·TEAM NIII》巡演·北京站cut",
