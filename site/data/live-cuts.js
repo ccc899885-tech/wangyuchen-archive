@@ -1,9 +1,9 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-12-21T17:56:53.504Z",
-  "count": 912,
-  "matched": 626,
+  "updatedAt": "2026-12-22T11:39:14.480Z",
+  "count": 914,
+  "matched": 628,
   "replays": 293,
-  "clips": 619,
+  "clips": 621,
   "targets": [
     {
       "mid": "1805448354",
@@ -15,7 +15,7 @@ window.LIVE_CUTS = {
     }
   ],
   "progress": {
-    "358477444:season:2812583": 7,
+    "358477444:season:2812583": 8,
     "358477444:season:2812580": 11,
     "358477444:season:4752040": 11,
     "358477444:season:2812573": 2,
@@ -29,6 +29,36 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV1sxUkzKEiC",
+      "title": "【王语晨】我现在最爱的女人叫方琪（和方琪的性感pv已经在排队中了😏）",
+      "created": 1797936800,
+      "date": "2026-12-22",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i2.hdslb.com/bfs/archive/ff3012c3b5a9a20591772d43401ea489e38faf23.jpg",
+      "url": "https://www.bilibili.com/video/BV1sxUkzKEiC",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨直播cut",
+      "liveId": "1341900147857887232",
+      "liveDate": "2026-12-21"
+    },
+    {
+      "bvid": "BV14pSAzZEcK",
+      "title": "【王语晨】咏薇被黑的最惨的一集（bushi）",
+      "created": 1797871681,
+      "date": "2026-12-22",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i1.hdslb.com/bfs/archive/920ad90b8ace36343c5ad1fa34093884650eef4c.jpg",
+      "url": "https://www.bilibili.com/video/BV14pSAzZEcK",
+      "up": "忘记自己是猪",
+      "mid": "1805448354",
+      "collection": "",
+      "liveId": "1341900147857887232",
+      "liveDate": "2026-12-21"
+    },
     {
       "bvid": "BV185SAzPEN9",
       "title": "【王语晨】20261221 直播回放",
