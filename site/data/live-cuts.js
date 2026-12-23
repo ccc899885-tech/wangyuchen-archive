@@ -1,9 +1,9 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-12-22T19:21:43.716Z",
-  "count": 914,
-  "matched": 628,
+  "updatedAt": "2026-12-23T11:30:52.089Z",
+  "count": 915,
+  "matched": 629,
   "replays": 293,
-  "clips": 621,
+  "clips": 622,
   "targets": [
     {
       "mid": "1805448354",
@@ -29,6 +29,21 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV1Q4UDzqE91",
+      "title": "【王语晨】和杨若惜的火花一直在重燃中，这样才会一直有暧昧的感觉，不然成了老夫老妻有什么意思（yrx是唯一的火花）",
+      "created": 1798025107,
+      "date": "2026-12-23",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i2.hdslb.com/bfs/archive/e1622d8a51894b4bad4ec9ccaaede26affa77662.jpg",
+      "url": "https://www.bilibili.com/video/BV1Q4UDzqE91",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨直播cut",
+      "liveId": "1341900147857887232",
+      "liveDate": "2026-12-21"
+    },
     {
       "bvid": "BV1sxUkzKEiC",
       "title": "【王语晨】我现在最爱的女人叫方琪（和方琪的性感pv已经在排队中了😏）",
