@@ -1,8 +1,8 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-12-23T11:30:52.089Z",
-  "count": 915,
-  "matched": 629,
-  "replays": 293,
+  "updatedAt": "2026-12-23T19:01:20.001Z",
+  "count": 916,
+  "matched": 630,
+  "replays": 294,
   "clips": 622,
   "targets": [
     {
@@ -29,6 +29,21 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV1ktUQzREvf",
+      "title": "【王语晨】20261223 直播回放",
+      "created": 1798043755,
+      "date": "2026-12-24",
+      "titleDate": "2026-12-23",
+      "kind": "replay",
+      "cover": "http://i2.hdslb.com/bfs/archive/79595dae58846a819a0bcbc7c60a7100503e2a8b.jpg",
+      "url": "https://www.bilibili.com/video/BV1ktUQzREvf",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨直播回放",
+      "liveId": "1342616082990305280",
+      "liveDate": "2026-12-23"
+    },
     {
       "bvid": "BV1Q4UDzqE91",
       "title": "【王语晨】和杨若惜的火花一直在重燃中，这样才会一直有暧昧的感觉，不然成了老夫老妻有什么意思（yrx是唯一的火花）",
