@@ -1,9 +1,9 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-12-23T19:01:20.001Z",
-  "count": 916,
-  "matched": 630,
+  "updatedAt": "2026-12-24T18:46:57.795Z",
+  "count": 917,
+  "matched": 631,
   "replays": 294,
-  "clips": 622,
+  "clips": 623,
   "targets": [
     {
       "mid": "1805448354",
@@ -29,6 +29,21 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV1mNSbzKE1z",
+      "title": "【王语晨】本霸总御姐1的身份要藏不住了啊",
+      "created": 1798112979,
+      "date": "2026-12-24",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i0.hdslb.com/bfs/archive/fcbac0a78e2b1b7317d316ac75334f98aeba378b.jpg",
+      "url": "https://www.bilibili.com/video/BV1mNSbzKE1z",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨直播cut",
+      "liveId": "1342616082990305280",
+      "liveDate": "2026-12-23"
+    },
     {
       "bvid": "BV1ktUQzREvf",
       "title": "【王语晨】20261223 直播回放",
