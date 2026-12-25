@@ -1,9 +1,9 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-12-24T18:46:57.795Z",
-  "count": 917,
+  "updatedAt": "2026-12-25T15:48:40.776Z",
+  "count": 918,
   "matched": 631,
   "replays": 294,
-  "clips": 623,
+  "clips": 624,
   "targets": [
     {
       "mid": "1805448354",
@@ -29,6 +29,19 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV1xYSuzLEtK",
+      "title": "【王语晨】20261225 GNZ48 Team NIII《拾忆：TEAM NIII》公演cut",
+      "created": 1798204324,
+      "date": "2026-12-25",
+      "titleDate": "2026-12-25",
+      "kind": "cut",
+      "cover": "http://i0.hdslb.com/bfs/archive/629c0839fc98914340925bafdce7bfe56da48296.jpg",
+      "url": "https://www.bilibili.com/video/BV1xYSuzLEtK",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨公演cut"
+    },
     {
       "bvid": "BV1mNSbzKE1z",
       "title": "【王语晨】本霸总御姐1的身份要藏不住了啊",
