@@ -1,9 +1,9 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-12-25T21:22:05.924Z",
-  "count": 919,
-  "matched": 632,
+  "updatedAt": "2026-12-26T14:57:39.775Z",
+  "count": 921,
+  "matched": 633,
   "replays": 295,
-  "clips": 624,
+  "clips": 626,
   "targets": [
     {
       "mid": "1805448354",
@@ -29,6 +29,34 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV1AfSJzuEdm",
+      "title": "【王语晨】20261226 GNZ48《Boxing dạy》黄绿大对决-公演cut",
+      "created": 1798292549,
+      "date": "2026-12-26",
+      "titleDate": "2026-12-26",
+      "kind": "cut",
+      "cover": "http://i0.hdslb.com/bfs/archive/f1e75020fb777ea0de7108b4dec86579043a1b94.jpg",
+      "url": "https://www.bilibili.com/video/BV1AfSJzuEdm",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "",
+      "liveId": "1343379299018543104",
+      "liveDate": "2026-12-26"
+    },
+    {
+      "bvid": "BV1mzSLzvEdE",
+      "title": "【王语晨】20261226 GNZ48 Team Z《Zenith ·穹顶之上》公演cut",
+      "created": 1798273069,
+      "date": "2026-12-26",
+      "titleDate": "2026-12-26",
+      "kind": "cut",
+      "cover": "http://i0.hdslb.com/bfs/archive/b7049d3e117fe9b3c07e276656ebebc7be3f19fd.jpg",
+      "url": "https://www.bilibili.com/video/BV1mzSLzvEdE",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨公演cut"
+    },
     {
       "bvid": "BV1jYSgzNEzS",
       "title": "【王语晨】20261226 直播回放",

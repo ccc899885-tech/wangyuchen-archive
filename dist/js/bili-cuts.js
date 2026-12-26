@@ -6,9 +6,11 @@
  * 字段：[日期, 标题, BV号, 封面URL]。日期为北京时间 YYYY-MM-DD（优先从标题 8 位日期解析，
  *       解析不到回退上传时间），与公演 stime 转北京时间一致，确保能挂到对应公演。
  * 注：本文件随站上线（静态资源，不进 KV）；改它并 bump index.html 的 ?v= 即生效。
- * 共 261 条，覆盖 2022-10-02 → 2026-12-25。
+ * 共 263 条，覆盖 2022-10-02 → 2026-12-26。
  */
 window.__BILI_CUTS__ = [
+  ["2026-12-26","【王语晨】20261226 GNZ48《Boxing dạy》黄绿大对决-公演cut","BV1AfSJzuEdm",""],
+  ["2026-12-26","【王语晨】20261226 GNZ48 Team Z《Zenith ·穹顶之上》公演cut","BV1mzSLzvEdE",""],
   ["2026-12-25","【王语晨】20261225 GNZ48 Team NIII《拾忆：TEAM NIII》公演cut","BV1xYSuzLEtK",""],
   ["2026-12-12","【王语晨】20261212 GNZ48 Team NIII《拾忆：TEAM NIII》公演cut","BV1ULyPz9E5m",""],
   ["2026-12-11","【王语晨】20261211 GNZ48 Team Z《Zenith ·穹顶之上》公演cut","BV1QWC4zXEAN",""],

@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-25T21:23:18.388Z",
-  "count": 1521,
+  "updatedAt": "2026-12-26T15:00:51.608Z",
+  "count": 1523,
   "targets": [
     {
       "mid": "2086351451",
@@ -30,6 +30,24 @@
     "2086351451:space": 2
   },
   "videos": [
+    {
+      "bvid": "BV1AfSJzuEdm",
+      "aid": 117852879324021,
+      "title": "【王语晨】20261226 GNZ48《Boxing dạy》黄绿大对决-公演cut",
+      "created": 1798292549,
+      "duration": 3367,
+      "play": 53,
+      "mid": "358477444"
+    },
+    {
+      "bvid": "BV1mzSLzvEdE",
+      "aid": 117851620970253,
+      "title": "【王语晨】20261226 GNZ48 Team Z《Zenith ·穹顶之上》公演cut",
+      "created": 1798273069,
+      "duration": 1512,
+      "play": 175,
+      "mid": "358477444"
+    },
     {
       "bvid": "BV1jYSgzNEzS",
       "aid": 117848265525711,
