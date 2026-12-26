@@ -1,8 +1,8 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-12-26T14:57:39.775Z",
-  "count": 921,
-  "matched": 633,
-  "replays": 295,
+  "updatedAt": "2026-12-26T20:12:39.254Z",
+  "count": 922,
+  "matched": 634,
+  "replays": 296,
   "clips": 626,
   "targets": [
     {
@@ -29,6 +29,21 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV1fCSEzbE8u",
+      "title": "【王语晨】20261226 直播回放",
+      "created": 1798303869,
+      "date": "2026-12-27",
+      "titleDate": "2026-12-26",
+      "kind": "replay",
+      "cover": "http://i2.hdslb.com/bfs/archive/a6940e13d2394328e64722dda9f42b99c35694d6.jpg",
+      "url": "https://www.bilibili.com/video/BV1fCSEzbE8u",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨直播回放",
+      "liveId": "1343379299018543104",
+      "liveDate": "2026-12-26"
+    },
     {
       "bvid": "BV1AfSJzuEdm",
       "title": "【王语晨】20261226 GNZ48《Boxing dạy》黄绿大对决-公演cut",
