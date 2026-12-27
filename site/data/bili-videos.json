@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-26T20:13:52.392Z",
-  "count": 1524,
+  "updatedAt": "2026-12-27T15:36:20.118Z",
+  "count": 1525,
   "targets": [
     {
       "mid": "2086351451",
@@ -30,6 +30,15 @@
     "2086351451:space": 1
   },
   "videos": [
+    {
+      "bvid": "BV1Ej27zEExi",
+      "aid": 117857123895518,
+      "title": "【王语晨】20261227 GNZ48 Team NIII《拾忆：TEAM NIII》公演cut",
+      "created": 1798357251,
+      "duration": 1847,
+      "play": 98,
+      "mid": "358477444"
+    },
     {
       "bvid": "BV1fCSEzbE8u",
       "aid": 117853634169348,
