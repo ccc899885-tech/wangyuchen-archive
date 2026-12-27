@@ -1,8 +1,8 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-12-27T15:34:06.867Z",
-  "count": 923,
-  "matched": 634,
-  "replays": 296,
+  "updatedAt": "2026-12-27T20:42:39.134Z",
+  "count": 924,
+  "matched": 635,
+  "replays": 297,
   "clips": 627,
   "targets": [
     {
@@ -29,6 +29,21 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV1wi2nzAEXZ",
+      "title": "【王语晨】20261227 直播回放",
+      "created": 1798390641,
+      "date": "2026-12-28",
+      "titleDate": "2026-12-27",
+      "kind": "replay",
+      "cover": "http://i0.hdslb.com/bfs/archive/7076cb3f5223b2a23342ff82e205c8f149d8f002.jpg",
+      "url": "https://www.bilibili.com/video/BV1wi2nzAEXZ",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨直播回放",
+      "liveId": "1344077665880838144",
+      "liveDate": "2026-12-27"
+    },
     {
       "bvid": "BV1Ej27zEExi",
       "title": "【王语晨】20261227 GNZ48 Team NIII《拾忆：TEAM NIII》公演cut",
