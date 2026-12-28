@@ -1,9 +1,9 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-12-27T20:42:39.134Z",
-  "count": 924,
-  "matched": 635,
+  "updatedAt": "2026-12-28T19:03:52.334Z",
+  "count": 925,
+  "matched": 636,
   "replays": 297,
-  "clips": 627,
+  "clips": 628,
   "targets": [
     {
       "mid": "1805448354",
@@ -29,6 +29,21 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV17m2FzPEZD",
+      "title": "【王语晨】记录这个CC被粉丝气到慌不择路悬崖勒马五湖四海策马奔腾众星捧月（据主包本人形容）下播后，发现还差25s才满一小时，又回来继续直播了一分钟😅😅😅",
+      "created": 1798456918,
+      "date": "2026-12-28",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i2.hdslb.com/bfs/archive/36d9abd9b92dc52cfe5131feb6403106fcc2f676.jpg",
+      "url": "https://www.bilibili.com/video/BV17m2FzPEZD",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨直播cut",
+      "liveId": "1344077665880838144",
+      "liveDate": "2026-12-27"
+    },
     {
       "bvid": "BV1wi2nzAEXZ",
       "title": "【王语晨】20261227 直播回放",
