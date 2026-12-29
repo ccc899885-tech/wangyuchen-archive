@@ -1,9 +1,9 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-12-28T19:03:52.334Z",
-  "count": 925,
-  "matched": 636,
+  "updatedAt": "2026-12-29T12:36:30.041Z",
+  "count": 926,
+  "matched": 637,
   "replays": 297,
-  "clips": 628,
+  "clips": 629,
   "targets": [
     {
       "mid": "1805448354",
@@ -29,6 +29,21 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV1xs2TzAEjm",
+      "title": "【王语晨】好想分享自己爱听的歌到微博，又怕被人过度解读，所以一直不敢分享‖支持cc分享歌自由🥳🥳🥳",
+      "created": 1798522462,
+      "date": "2026-12-29",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i2.hdslb.com/bfs/archive/8febbe1254be5368401419597bc60b2f86868e17.jpg",
+      "url": "https://www.bilibili.com/video/BV1xs2TzAEjm",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨直播cut",
+      "liveId": "1344077665880838144",
+      "liveDate": "2026-12-27"
+    },
     {
       "bvid": "BV17m2FzPEZD",
       "title": "【王语晨】记录这个CC被粉丝气到慌不择路悬崖勒马五湖四海策马奔腾众星捧月（据主包本人形容）下播后，发现还差25s才满一小时，又回来继续直播了一分钟😅😅😅",
