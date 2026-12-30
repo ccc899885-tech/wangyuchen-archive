@@ -1,9 +1,9 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-12-29T12:36:30.041Z",
-  "count": 926,
-  "matched": 637,
+  "updatedAt": "2026-12-30T06:31:12.528Z",
+  "count": 927,
+  "matched": 638,
   "replays": 297,
-  "clips": 629,
+  "clips": 630,
   "targets": [
     {
       "mid": "1805448354",
@@ -29,6 +29,21 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV13i2kzrEox",
+      "title": "【王语晨】cc做出重要指示:广芭听到没，明年n3必须给我去重庆巡演",
+      "created": 1798609138,
+      "date": "2026-12-30",
+      "titleDate": "",
+      "kind": "cut",
+      "cover": "http://i1.hdslb.com/bfs/archive/494bdd5dd93e8b58ca93b6772e350c6dcd979287.jpg",
+      "url": "https://www.bilibili.com/video/BV13i2kzrEox",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨直播cut",
+      "liveId": "1344077665880838144",
+      "liveDate": "2026-12-27"
+    },
     {
       "bvid": "BV1xs2TzAEjm",
       "title": "【王语晨】好想分享自己爱听的歌到微博，又怕被人过度解读，所以一直不敢分享‖支持cc分享歌自由🥳🥳🥳",
