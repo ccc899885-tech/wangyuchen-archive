@@ -1,9 +1,9 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-12-30T06:31:12.528Z",
-  "count": 927,
+  "updatedAt": "2026-12-31T16:31:37.455Z",
+  "count": 928,
   "matched": 638,
   "replays": 297,
-  "clips": 630,
+  "clips": 631,
   "targets": [
     {
       "mid": "1805448354",
@@ -29,6 +29,19 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV1xk2bzFEDu",
+      "title": "【王语晨】20261231 GNZ48《今天今天星闪闪》全团联合公演-cut",
+      "created": 1798734264,
+      "date": "2027-01-01",
+      "titleDate": "2026-12-31",
+      "kind": "cut",
+      "cover": "http://i2.hdslb.com/bfs/archive/c204af31d07c9e4c27ed410fd2398a3fbeb70cf0.jpg",
+      "url": "https://www.bilibili.com/video/BV1xk2bzFEDu",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨公演cut"
+    },
     {
       "bvid": "BV13i2kzrEox",
       "title": "【王语晨】cc做出重要指示:广芭听到没，明年n3必须给我去重庆巡演",
