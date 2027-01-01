@@ -1,8 +1,8 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2026-12-31T16:31:37.455Z",
-  "count": 928,
-  "matched": 638,
-  "replays": 297,
+  "updatedAt": "2027-01-01T01:27:20.674Z",
+  "count": 929,
+  "matched": 639,
+  "replays": 298,
   "clips": 631,
   "targets": [
     {
@@ -29,6 +29,21 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV1rG2bzSEwC",
+      "title": "【王语晨】20261231 直播回放",
+      "created": 1798739257,
+      "date": "2027-01-01",
+      "titleDate": "2026-12-31",
+      "kind": "replay",
+      "cover": "http://i1.hdslb.com/bfs/archive/14a9fc91c3e7d5ad2ede5eafc4da739187aca7ec.jpg",
+      "url": "https://www.bilibili.com/video/BV1rG2bzSEwC",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨直播回放",
+      "liveId": "1345186525295218688",
+      "liveDate": "2026-12-31"
+    },
     {
       "bvid": "BV1xk2bzFEDu",
       "title": "【王语晨】20261231 GNZ48《今天今天星闪闪》全团联合公演-cut",
