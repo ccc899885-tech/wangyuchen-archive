@@ -1,9 +1,9 @@
 window.LIVE_CUTS = {
-  "updatedAt": "2027-01-01T01:27:20.674Z",
-  "count": 929,
-  "matched": 639,
-  "replays": 298,
-  "clips": 631,
+  "updatedAt": "2027-01-01T22:18:21.138Z",
+  "count": 931,
+  "matched": 640,
+  "replays": 299,
+  "clips": 632,
   "targets": [
     {
       "mid": "1805448354",
@@ -29,6 +29,34 @@ window.LIVE_CUTS = {
     "358477444:season:9680293": 2
   },
   "cuts": [
+    {
+      "bvid": "BV1AH2qz2E9F",
+      "title": "【王语晨】20270101 直播回放",
+      "created": 1798821425,
+      "date": "2027-01-02",
+      "titleDate": "2027-01-01",
+      "kind": "replay",
+      "cover": "http://i0.hdslb.com/bfs/archive/97eeb78be6e6aa880714ba2a23ffd8b30408a977.jpg",
+      "url": "https://www.bilibili.com/video/BV1AH2qz2E9F",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨直播回放",
+      "liveId": "1345897721921081344",
+      "liveDate": "2027-01-01"
+    },
+    {
+      "bvid": "BV1rn2vzBEZQ",
+      "title": "【王语晨】20270101 GNZ48 4班《4 Future》公演cut",
+      "created": 1798808828,
+      "date": "2027-01-01",
+      "titleDate": "2027-01-01",
+      "kind": "cut",
+      "cover": "http://i0.hdslb.com/bfs/archive/33f98fd4269eb7169f5dd214ed330d9033933154.jpg",
+      "url": "https://www.bilibili.com/video/BV1rn2vzBEZQ",
+      "up": "Chzhnh",
+      "mid": "358477444",
+      "collection": "合集·王语晨公演cut"
+    },
     {
       "bvid": "BV1rG2bzSEwC",
       "title": "【王语晨】20261231 直播回放",
