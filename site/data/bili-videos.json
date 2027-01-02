@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2027-01-01T22:19:31.472Z",
-  "count": 1533,
+  "updatedAt": "2027-01-02T15:30:47.928Z",
+  "count": 1535,
   "targets": [
     {
       "mid": "2086351451",
@@ -30,6 +30,24 @@
     "2086351451:space": 2
   },
   "videos": [
+    {
+      "bvid": "BV1STmuzLEEd",
+      "aid": 117891047361833,
+      "title": "【王语晨】20270102 GNZ48 Team NIII《拾忆：TEAM NIII》公演cut",
+      "created": 1798874701,
+      "duration": 2154,
+      "play": 104,
+      "mid": "358477444"
+    },
+    {
+      "bvid": "BV1UKmTzME2y",
+      "aid": 117890158167970,
+      "title": "【王语晨】20270101 下班车窗",
+      "created": 1798861353,
+      "duration": 45,
+      "play": 56,
+      "mid": "358477444"
+    },
     {
       "bvid": "BV1AH2qz2E9F",
       "aid": 117887540989847,
