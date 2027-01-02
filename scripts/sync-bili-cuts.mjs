@@ -30,8 +30,8 @@ const INDEX_DIST = resolve(ROOT, 'dist/index.html');
 
 // Chzhnh 的 mid（与王语晨公演cut / 直播切片同源的 UP）
 const CH_MID = '358477444';
-// 只取「公演cut / 云公演」，不要直播切片等其它来源
-const KEEP = /公演\s*cut|云公演|公演cut/i;
+// 只取「公演cut / 公演-cut / 云公演」，不要直播切片等其它来源
+const KEEP = /公演[\s\-–—]*cut|云公演/i;
 
 /* 读现有 bili-cuts.js 数组（基底，保留全部 + 封面）。
  * 用 new Function 让 JS 引擎完整求值数组，避免正则截断。 */

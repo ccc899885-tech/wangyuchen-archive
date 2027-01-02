@@ -43,7 +43,7 @@ const DRY = process.env.DRY === '1';
 // 骤降保护阈值：并集结果比「上一轮线上/KV 条数」少超过这个比例就拒写
 const DROP_GUARD = 0.95;
 
-const CUT_RE = /公演\s*cut/i;
+const CUT_RE = /公演[\s\-–—]*cut/i;
 
 function log(...a) { console.log('[weibo-cuts]', ...a); }
 function warn(...a) { console.warn('[weibo-cuts] ⚠️', ...a); }

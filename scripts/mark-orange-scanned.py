@@ -13,7 +13,7 @@ ORANGE = os.path.join(ROOT, 'scripts', 'orange-shop.json')
 SCANNED = os.path.join(ROOT, 'scripts', 'cut-units-scanned.json')
 
 HER = re.compile(r'王语晨')
-KEEP = re.compile(r'公演\s*cut|云公演', re.I)
+KEEP = re.compile(r'公演[\s\-–—]*cut|云公演', re.I)
 
 orange = json.load(open(ORANGE, encoding='utf-8'))
 bvs = sorted({v['bvid'] for v in orange

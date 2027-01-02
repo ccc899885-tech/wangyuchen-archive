@@ -58,7 +58,9 @@ INDEX_SITE = os.path.join(ROOT, 'site', 'index.html')
 INDEX_DIST = os.path.join(ROOT, 'dist', 'index.html')
 
 CH_MID = '358477444'                       # UP「Chzhnh」
-KEEP = re.compile(r'公演\s*cut|云公演', re.I)
+# 🔴 别只认「公演cut」：UP 会写成 `…公演-cut`（2026-12-31《今天今天星闪闪》就是，带连字符），
+#    少一个 `[\s\-–—]*` 整条 cut 在 load_sources 就被滤掉、连扫都不扫 ⇒ 那场永远没有 unit。
+KEEP = re.compile(r'公演[\s\-–—]*cut|云公演', re.I)
 HER = re.compile(r'王语晨')
 
 UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36'
@@ -73,7 +75,10 @@ def bj(ms, fmt='%Y-%m-%d %H:%M'):
 # 🔴 分 P 名 ≠ 曲目：UP 会把「自我介绍 / 生日环节 / MC / 抽奖」这类也标成 unit:xxx，
 #    抽出来得进曲目库就得逐个人工核对 ⇒ 这些明显是「环节」的一律丢。
 #    ⚠️ 这正是历史 133 条老 cut 不自动全量灌的原因（实测第一条就抽出「90秒认识新宝宝」——那是新成员介绍环节）。
+#    2027-01-02 补：公演收尾的「今日之星 / 公布成绩 / 击掌」是环节不是曲目（BV1AfSJzuEdm P5、
+#    BV1rn2vzBEZQ P5 都被抽成曲名进待定清单），一并丢。
 BAD_PART = re.compile(r'环节|读信|^生日|全程|返场|^MC|【|^\d{6,}'
+                      r'|今日之星|击掌|公布成绩'
                       r'|认识新宝宝|自我介绍|新宝宝|生日祝福|生日信|生日蛋糕'
                       r'|感言|致辞|寄语|发言|抽奖|连线|问答|投稿|回顾|花絮|片头|片尾|预告|工作人员', re.I)
 # 类型前缀：`unit:糖` → 糖（与已有 406 条同口径）
@@ -417,19 +422,61 @@ def load_archive():
     return list(by_id.values())
 
 
+def _hint_score(hint, p):
+    """cut 标题里的剧目提示与某场公演的匹配分（0 = 不沾边）。只用于同日多场时二选一。
+
+    🔴 UP 标题常打错字（`《Boxing dạy》黄绿大对决` vs 场次名 `《Boxing Day》黄绿大对决`），
+       《》里整段精确包含会失配 ⇒ 再按「长英文词命中 / 连续中文片段命中」给次优分。
+    """
+    hay = ((p.get('subTitle') or '') + ' ' + (p.get('title') or '')).lower()
+    hay_n = norm(hay)
+    if not hay_n:
+        return 0
+    best = 0
+    for m in re.finditer(r'《([^》]+)》', hint or ''):
+        c = m.group(1).lower()
+        cn = norm(c)
+        if cn and cn in hay_n:
+            return 10
+        for w in re.findall(r'[a-z]{4,}', c):
+            if w in hay:
+                best = max(best, 6)
+        for seg in re.findall(r'[\u4e00-\u9fff]{2,}', c):
+            if seg in hay:
+                best = max(best, 5)
+    return best
+
+
 def pick_live(day, perfs, title_hint=''):
     """某天的公演场次 → liveId。同日多场用剧目名二次匹配；匹配不了返回 None（不乱挂）"""
     same = [p for p in perfs if p.get('stime') and bj(p['stime']).startswith(day)]
     if len(same) == 1:
         return same[0]
-    if len(same) > 1:
-        m = re.search(r'《([^》]+)》', title_hint or '')
-        if m:
-            hit = [p for p in same if m.group(1) in ((p.get('subTitle') or '') + (p.get('title') or ''))]
-            if len(hit) == 1:
-                return hit[0]
+    if len(same) > 1 and title_hint:
+        scored = sorted(((_hint_score(title_hint, p), i, p) for i, p in enumerate(same)),
+                        key=lambda x: (-x[0], x[1]))
+        if scored[0][0] > 0 and (len(scored) == 1 or scored[0][0] > scored[1][0]):
+            return scored[0][2]
         return None
     return None
+
+
+def cut_title_map():
+    """bvid → 视频标题（从 bili-videos / 甜橙小铺两个源建索引）。老 cut-units 记录没存标题时用它兜底。"""
+    out = {}
+    try:
+        for v in json.load(open(VIDEOS, encoding='utf-8'))['videos']:
+            if v.get('bvid'):
+                out.setdefault(v['bvid'], v.get('title') or '')
+    except Exception:
+        pass
+    try:
+        for v in json.load(open(ORANGE, encoding='utf-8')):
+            if v.get('bvid'):
+                out.setdefault(v['bvid'], v.get('title') or '')
+    except Exception:
+        pass
+    return out
 
 
 def merge(args):
@@ -438,6 +485,7 @@ def merge(args):
     units = json.load(open(UNITS, encoding='utf-8'))
     d, head = load_songs(SONGS_SITE)
     perfs = load_archive()
+    titles = cut_title_map()
 
     idx = {norm(k): k for k in d['bySong']}
     aliases = load_aliases()
@@ -468,7 +516,9 @@ def merge(args):
             day = u.get('d') or ''
             if not day:
                 continue
-            p = pick_live(day, perfs, '')
+            # 同日多场（如 2026-12-26 有 TEAM Z 午场 + Boxing Day 晚场）：用 cut 标题的剧目名二选一
+            hint = u.get('t') or titles.get(str(u.get('bvid') or ''), '')
+            p = pick_live(day, perfs, hint)
         if not p:
             nomatch.append([day, song, '当天没有唯一对应的公演场次'])
             continue
